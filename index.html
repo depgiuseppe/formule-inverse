@@ -30,9 +30,10 @@
     <p class="subtitle" data-i18n="app.subtitle">Impara a ricavare le formule inverse applicando i principi di equivalenza in modo rigoroso e interattivo</p>
   </div>
   <div class="header-actions">
+    <button id="btn-tournament" class="btn btn-tournament-cta" type="button" data-i18n="header.tournament" data-i18n-title="header.tournament_title" title="Avvia Sfida a tempo o consulta la Classifica Locale di Classe">🏅 Torneo di Classe</button>
     <button id="btn-quiz-dashboard" class="btn btn-secondary" type="button" title="Apri Dashboard Quiz e Badge di Maestria">🏆 Quiz &amp; Badge</button>
     <button id="btn-header-worksheet" class="btn btn-secondary" type="button" title="Apri Anteprima di Stampa, Codice LaTeX e Script Manim">🖨️ Stampa &amp; LaTeX</button>
-    <button id="btn-install-pwa" class="btn btn-primary" type="button" style="display:none;" title="Installa l'applicazione sul tuo dispositivo Android">📲 Installa App</button>
+    <button id="btn-install-pwa" class="btn btn-primary" type="button" style="display:none;" data-i18n="header.install_pwa" data-i18n-title="header.install_pwa_title" title="Installa l'applicazione per usarla 100% offline su tablet o smartphone">📲 Installa App</button>
     <button id="btn-theme" class="btn btn-secondary" type="button" aria-label="Cambia tema chiaro/scuro">🌙 Modalità scura</button>
     <button id="btn-contrast" class="btn btn-secondary" type="button" aria-pressed="false">Alto contrasto</button>
     <button id="btn-lim-mode" class="btn btn-secondary" type="button" aria-pressed="false" title="Modalità Lavagna Interattiva (LIM): calibrazione stilo e tocco ad alta precisione">🖊️ Modalità LIM</button>
@@ -48,7 +49,7 @@
   <section class="panel panel-library" id="library-panel" aria-labelledby="h-library">
     <div class="panel-header">
       <h2 id="h-library">A. Libreria delle formule</h2>
-      <span class="panel-badge" id="library-count-badge">225 formule</span>
+      <span class="panel-badge" id="library-count-badge">245 formule</span>
     </div>
 
     <label class="field">
@@ -227,6 +228,31 @@
           <span class="quiz-stat-badge" id="quiz-efficiency-badge">100% ⭐⭐⭐</span>
         </div>
       </div>
+    </div>
+
+    <!-- Torneo di Classe HUD (visibile in Modalità Torneo) -->
+    <div class="tournament-hud-card" id="tournament-hud" hidden>
+      <div class="tournament-hud-top">
+        <div class="tournament-hud-identity">
+          <span class="tournament-mode-pill" id="tournament-hud-mode-badge">⚡ Blitz 90s</span>
+          <span class="tournament-player-pill" id="tournament-hud-player">👤 Studente</span>
+        </div>
+        <div class="tournament-hud-metrics">
+          <span class="tournament-metric-pill is-timer" id="tournament-hud-timer">⏱️ 01:30</span>
+          <span class="tournament-metric-pill is-score" id="tournament-hud-score">0 pt</span>
+          <span class="tournament-metric-pill is-combo" id="tournament-hud-combo" data-mult="1">🔥 x1 (0)</span>
+          <span class="tournament-metric-pill" id="tournament-hud-progress">Risolte: 0</span>
+          <span class="tournament-metric-pill" id="tournament-hud-accuracy">100%</span>
+        </div>
+      </div>
+      <div class="tournament-hud-actions">
+        <button id="tournament-btn-hint" class="btn-mini" type="button" data-i18n="tournament.btn_hint">💡 Aiuto Passo-Passo</button>
+        <button id="tournament-btn-skip" class="btn-mini" type="button" data-i18n="tournament.btn_skip">⏭️ Salta</button>
+        <button id="tournament-btn-open-board-hud" class="btn-mini" type="button" data-i18n="tournament.btn_board">🏆 Classifica</button>
+        <button id="tournament-btn-finish" class="btn-mini btn-tournament-stop" type="button" data-i18n="tournament.btn_finish">🏁 Termina</button>
+      </div>
+      <div class="tournament-feedback-banner" id="tournament-feedback-banner" hidden role="status" aria-live="polite"></div>
+      <div class="tournament-hint-box" id="tournament-hint-box" hidden aria-live="polite"></div>
     </div>
 
     <div class="equation-display-card">
@@ -705,6 +731,133 @@
     <div class="modal-actions worksheet-modal-actions">
       <button class="btn btn-secondary text-danger" id="quiz-btn-reset-progress" type="button">🗑️ Azzera progressi</button>
       <button class="btn btn-primary" id="quiz-btn-close-dashboard-bottom" type="button">Continua ad allenarti</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Sfida / Torneo di Classe + Classifica Locale -->
+<div class="modal-backdrop" id="tournament-modal-backdrop" hidden>
+  <div class="modal modal-wide tournament-modal" role="dialog" aria-modal="true" aria-labelledby="tournament-modal-title">
+    <div class="worksheet-modal-header">
+      <div class="worksheet-modal-title-group">
+        <h3 id="tournament-modal-title" data-i18n="tournament.modal_title">🏅 Sfida / Torneo di Classe</h3>
+        <p class="modal-subtitle" data-i18n="tournament.modal_subtitle">Sfida a tempo con moltiplicatore combo (x1 → x2 → x3) e Classifica Locale di Classe</p>
+      </div>
+      <button class="btn-close-modal" id="btn-close-tournament-modal" type="button" aria-label="Chiudi finestra">✕</button>
+    </div>
+
+    <div class="tournament-tabs" role="tablist">
+      <button class="tournament-tab-btn active" id="tournament-tab-setup" type="button" role="tab" aria-selected="true" data-i18n="tournament.tab_setup">🎮 Nuova Sfida</button>
+      <button class="tournament-tab-btn" id="tournament-tab-board" type="button" role="tab" aria-selected="false" data-i18n="tournament.tab_board">🏆 Classifica di Classe</button>
+    </div>
+
+    <!-- Tab 1: Configurazione Torneo -->
+    <div class="tournament-panel" id="tournament-panel-setup">
+      <div class="tournament-field-group">
+        <label class="field-label" for="tournament-player-input" data-i18n="tournament.player_label">Nickname o Iniziali Studente</label>
+        <input id="tournament-player-input" class="field-input" type="text" maxlength="28" placeholder="es. Marco R. oppure M.R. (4B)" data-i18n-placeholder="tournament.player_placeholder">
+      </div>
+
+      <div class="tournament-field-group">
+        <span class="field-label" data-i18n="tournament.mode_label">Formato Sfida</span>
+        <div class="tournament-mode-grid" role="group" aria-label="Formato sfida torneo">
+          <button type="button" class="tournament-mode-card active" data-tmode="blitz90" aria-pressed="true">
+            <span class="tmode-icon">⚡</span>
+            <strong>Blitz 90s</strong>
+            <span class="tmode-desc">90 secondi: isola più formule possibili prima dello scadere!</span>
+          </button>
+          <button type="button" class="tournament-mode-card" data-tmode="marathon10" aria-pressed="false">
+            <span class="tmode-icon">🏃</span>
+            <strong>Maratona 10 Formule</strong>
+            <span class="tmode-desc">10 formule in 5 min: premia precisione, efficienza e combo.</span>
+          </button>
+          <button type="button" class="tournament-mode-card" data-tmode="esame" aria-pressed="false">
+            <span class="tmode-icon">🎓</span>
+            <strong>Esame di Stato (Avanzato)</strong>
+            <span class="tmode-desc">8 formule avanzate (potenze, radici, frazioni) · Bonus x1.5</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="tournament-field-group">
+        <span class="field-label" data-i18n="tournament.level_label">Livello Scolastico</span>
+        <div class="tournament-level-row" role="group" aria-label="Filtro livello scolastico">
+          <button type="button" class="tournament-level-btn" data-slevel="biennio" aria-pressed="false" data-i18n="tournament.level_biennio">📘 Biennio (1°-2°)</button>
+          <button type="button" class="tournament-level-btn" data-slevel="triennio" aria-pressed="false" data-i18n="tournament.level_triennio">📗 Triennio (3°-5°)</button>
+          <button type="button" class="tournament-level-btn active" data-slevel="all" aria-pressed="true" data-i18n="tournament.level_all">🌍 Tutto</button>
+        </div>
+      </div>
+
+      <div class="tournament-options-row">
+        <label class="worksheet-check-label">
+          <input type="checkbox" id="tournament-sound-checkbox" checked>
+          <span data-i18n="tournament.sound_label">🔊 Effetti sonori combo e countdown</span>
+        </label>
+        <span class="tournament-pool-info" id="tournament-pool-info">⚡ Blitz 90s · Tutto il Catalogo</span>
+      </div>
+
+      <div class="modal-actions tournament-start-actions">
+        <button id="tournament-btn-start" class="btn btn-primary btn-tournament-launch" type="button" data-i18n="tournament.btn_start">🚀 Inizia Torneo!</button>
+      </div>
+    </div>
+
+    <!-- Tab 2: Classifica Locale di Classe -->
+    <div class="tournament-panel" id="tournament-panel-board" hidden>
+      <div class="tournament-board-toolbar">
+        <div class="tournament-board-filter-wrap">
+          <label for="tournament-board-filter" class="field-label">Filtra:</label>
+          <select id="tournament-board-filter" class="field-select">
+            <option value="all">Tutte le modalità</option>
+            <option value="blitz90">⚡ Blitz 90s</option>
+            <option value="marathon10">🏃 Maratona 10 Formule</option>
+            <option value="esame">🎓 Esame di Stato</option>
+          </select>
+          <span class="panel-badge" id="tournament-board-count">0 risultati</span>
+        </div>
+        <div class="tournament-board-actions">
+          <button id="tournament-btn-copy-board" class="btn btn-secondary" type="button" data-i18n="tournament.btn_copy_board">📋 Copia Classifica</button>
+          <button id="tournament-btn-export-csv" class="btn btn-primary" type="button" data-i18n="tournament.btn_export_csv">📊 Esporta CSV</button>
+          <button id="tournament-btn-clear-board" class="btn btn-secondary text-danger" type="button" data-i18n="tournament.btn_clear_board">🗑️ Svuota</button>
+        </div>
+      </div>
+      <div class="tournament-board-table-wrap">
+        <table class="tournament-board-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Studente</th>
+              <th>Modalità</th>
+              <th>Punteggio</th>
+              <th>Risolte</th>
+              <th>Precisione</th>
+              <th>Data</th>
+            </tr>
+          </thead>
+          <tbody id="tournament-board-body">
+            <tr><td colspan="7" class="tournament-board-empty">Nessun risultato in classifica.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Risultato Finale Torneo -->
+<div class="modal-backdrop" id="tournament-result-backdrop" hidden>
+  <div class="modal tournament-result-modal" role="dialog" aria-modal="true" aria-labelledby="tournament-result-title">
+    <div class="worksheet-modal-header">
+      <div class="worksheet-modal-title-group">
+        <h3 id="tournament-result-title">🏆 Torneo Completato!</h3>
+        <p id="tournament-result-subtitle" class="modal-subtitle"></p>
+      </div>
+      <button class="btn-close-modal" id="tournament-result-close" type="button" aria-label="Chiudi finestra">✕</button>
+    </div>
+    <div class="tournament-result-stats" id="tournament-result-stats"></div>
+    <div class="tournament-result-review" id="tournament-result-review" hidden></div>
+    <div class="modal-actions worksheet-modal-actions">
+      <button id="tournament-btn-play-again" class="btn btn-primary" type="button" data-i18n="tournament.btn_play_again">🔄 Gioca Ancora</button>
+      <button id="tournament-btn-result-board" class="btn btn-secondary" type="button" data-i18n="tournament.tab_board">🏆 Classifica di Classe</button>
+      <button id="tournament-btn-copy-result" class="btn btn-secondary" type="button" data-i18n="tournament.btn_copy_result">📋 Copia Risultato</button>
     </div>
   </div>
 </div>

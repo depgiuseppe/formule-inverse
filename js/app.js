@@ -37,6 +37,7 @@ import {
   announceMathLive, speakMath, stopSpeaking,
 } from './a11y.js';
 import { initQuizManager } from './quiz.js';
+import { initTournamentManager } from './tournament.js';
 import {
   t, getLanguage, setLanguage, onLanguageChange, translateDomTree,
 } from './i18n.js';
@@ -87,6 +88,7 @@ const state = {
   historyIndex: -1,
   mode: 'free',
   quizManager: null,
+  tournamentManager: null,
   selectedId: null,
   pendingMove: null,
   goalReached: false,
@@ -316,6 +318,48 @@ const dom = {
   quizHistoryList: $('#quiz-history-list'),
   quizBtnResetProgress: $('#quiz-btn-reset-progress'),
   quizBtnCloseDashboardBottom: $('#quiz-btn-close-dashboard-bottom'),
+  // --- Modalità Sfida / Torneo di Classe ---
+  btnTournament: $('#btn-tournament'),
+  tournamentHud: $('#tournament-hud'),
+  tournamentHudModeBadge: $('#tournament-hud-mode-badge'),
+  tournamentHudPlayer: $('#tournament-hud-player'),
+  tournamentHudTimer: $('#tournament-hud-timer'),
+  tournamentHudScore: $('#tournament-hud-score'),
+  tournamentHudCombo: $('#tournament-hud-combo'),
+  tournamentHudProgress: $('#tournament-hud-progress'),
+  tournamentHudAccuracy: $('#tournament-hud-accuracy'),
+  tournamentBtnHint: $('#tournament-btn-hint'),
+  tournamentBtnSkip: $('#tournament-btn-skip'),
+  tournamentBtnOpenBoardHud: $('#tournament-btn-open-board-hud'),
+  tournamentBtnFinish: $('#tournament-btn-finish'),
+  tournamentFeedbackBanner: $('#tournament-feedback-banner'),
+  tournamentHintBox: $('#tournament-hint-box'),
+  tournamentModalBackdrop: $('#tournament-modal-backdrop'),
+  tournamentModalTitle: $('#tournament-modal-title'),
+  btnCloseTournamentModal: $('#btn-close-tournament-modal'),
+  tournamentTabSetup: $('#tournament-tab-setup'),
+  tournamentTabBoard: $('#tournament-tab-board'),
+  tournamentPanelSetup: $('#tournament-panel-setup'),
+  tournamentPanelBoard: $('#tournament-panel-board'),
+  tournamentPlayerInput: $('#tournament-player-input'),
+  tournamentSoundCheckbox: $('#tournament-sound-checkbox'),
+  tournamentPoolInfo: $('#tournament-pool-info'),
+  tournamentBtnStart: $('#tournament-btn-start'),
+  tournamentBoardFilter: $('#tournament-board-filter'),
+  tournamentBoardCount: $('#tournament-board-count'),
+  tournamentBoardBody: $('#tournament-board-body'),
+  tournamentBtnCopyBoard: $('#tournament-btn-copy-board'),
+  tournamentBtnExportCsv: $('#tournament-btn-export-csv'),
+  tournamentBtnClearBoard: $('#tournament-btn-clear-board'),
+  tournamentResultBackdrop: $('#tournament-result-backdrop'),
+  tournamentResultClose: $('#tournament-result-close'),
+  tournamentResultTitle: $('#tournament-result-title'),
+  tournamentResultSubtitle: $('#tournament-result-subtitle'),
+  tournamentResultStats: $('#tournament-result-stats'),
+  tournamentResultReview: $('#tournament-result-review'),
+  tournamentBtnPlayAgain: $('#tournament-btn-play-again'),
+  tournamentBtnResultBoard: $('#tournament-btn-result-board'),
+  tournamentBtnCopyResult: $('#tournament-btn-copy-result'),
 };
 
 // ---------------------------------------------------------------------------
@@ -385,7 +429,51 @@ function init() {
   initMobileNav();
   initWorksheetExporter(dom, state);
   state.quizManager = initQuizManager(dom, state, { loadFormula });
+  state.tournamentManager = initTournamentManager(dom, state, {
+    loadFormula,
+    showMessage,
+    onTournamentActivated: activateTournamentModeUi,
+  });
   loadFormula(getFormulaById('v-st'), 't');
+  handleStartupUrlParams();
+}
+
+function activateTournamentModeUi() {
+  state.mode = 'tournament';
+  if (state.quizManager) state.quizManager.setQuizModeActive(false);
+  if (dom.btnModeQuiz) {
+    dom.btnModeQuiz.classList.remove('active');
+    dom.btnModeQuiz.setAttribute('aria-pressed', 'false');
+  }
+  document.querySelectorAll('.mode-btn').forEach((b) => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  if (dom.autoModeOptionsInline) dom.autoModeOptionsInline.hidden = true;
+  stopAutoManimPlay(true);
+  const card = dom.equationDisplay ? dom.equationDisplay.closest('.equation-display-card') : null;
+  if (card) card.classList.remove('is-auto-mode');
+  const hintBadge = document.querySelector('.drag-hint-badge');
+  const hintText = document.querySelector('.drag-hint-text');
+  if (hintBadge && hintText) {
+    hintBadge.textContent = '🏅 Torneo di Classe attivo';
+    hintText.innerHTML = 'Isola le incognite velocemente per attivare il <strong>moltiplicatore combo (x1 → x2 → x3)</strong>!';
+  }
+  clearSelection();
+  showMessage('🏅 Sfida avviata! Isola le formule prima dello scadere del tempo!', 'info');
+}
+
+function handleStartupUrlParams() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const reqMode = params.get('mode');
+    if (reqMode === 'tournament' && state.tournamentManager) {
+      state.tournamentManager.openSetupModal('setup');
+    } else if (reqMode === 'auto') {
+      const autoBtn = document.querySelector('.mode-btn[data-mode="auto"]');
+      if (autoBtn) autoBtn.click();
+    }
+  } catch (_) {}
 }
 
 // ---------------------------------------------------------------------------
@@ -1033,6 +1121,9 @@ function updateObjective() {
       if (state.mode === 'quiz' && state.quizManager) {
         state.quizManager.onGoalReached();
       }
+      if (state.mode === 'tournament' && state.tournamentManager) {
+        state.tournamentManager.onGoalReached();
+      }
     }
   }
 
@@ -1315,6 +1406,9 @@ function bindModeEvents() {
       if (state.quizManager) {
         state.quizManager.setQuizModeActive(false);
       }
+      if (state.tournamentManager) {
+        state.tournamentManager.setTournamentModeActive(false);
+      }
 
       const modeDesc = {
         free: '🔓 Modalità Libera: interagisci liberamente trascinando variabili e applicando operazioni.',
@@ -1376,6 +1470,7 @@ function bindModeEvents() {
           b.setAttribute('aria-pressed', 'false');
         });
         if (state.quizManager) state.quizManager.setQuizModeActive(true);
+        if (state.tournamentManager) state.tournamentManager.setTournamentModeActive(false);
         if (dom.autoModeOptionsInline) dom.autoModeOptionsInline.hidden = true;
         stopAutoManimPlay(true);
         const card = dom.equationDisplay ? dom.equationDisplay.closest('.equation-display-card') : null;
@@ -2113,6 +2208,14 @@ function bindGlobalEvents() {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (dom.tournamentResultBackdrop && !dom.tournamentResultBackdrop.hidden) {
+        dom.tournamentResultBackdrop.hidden = true;
+        return;
+      }
+      if (dom.tournamentModalBackdrop && !dom.tournamentModalBackdrop.hidden) {
+        dom.tournamentModalBackdrop.hidden = true;
+        return;
+      }
       if (dom.quizCompletionModalBackdrop && !dom.quizCompletionModalBackdrop.hidden) {
         dom.quizCompletionModalBackdrop.hidden = true;
         return;

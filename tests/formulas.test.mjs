@@ -173,6 +173,53 @@ assert(formatResultNumber(0.00005).includes('× 10^-5'), 'Notazione scientifica 
 assert(formatResultNumber(1500000).includes('× 10^6'), 'Notazione scientifica per numeri grandi');
 assert(formatResultNumber(3.14159) === '3.1416', 'Arrotondamento a 4 decimali');
 
+// 7. Test specifici per Pack 2° Quadrimestre (1B / 4B / 4F)
+console.log('\n7. Test specifici: Pack 2° Quadrimestre (Termodinamica, Onde/Ottica, Elettromagnetismo, Biennio)...');
+const sem2Ids = [
+  'velocita-quadratica-media',
+  'energia-cinetica-media-gas',
+  'rendimento-macchina-termica',
+  'variazione-entropia',
+  'conduzione-fourier',
+  'potere-diottrico',
+  'specchio-sferico-fuoco',
+  'velocita-onda-corda',
+  'numero-onda',
+  'potenza-tensione-resistenza',
+  'forza-lorentz-ortogonale',
+  'energia-condensatore-carica',
+  'densita-energia-magnetica',
+  'forza-ampere-fili',
+  'trasformatore-ideale',
+  'errore-relativo-misura',
+  'area-trapezio',
+  'volume-cilindro',
+  'volume-sfera',
+  'pendenza-retta',
+];
+
+for (const id of sem2Ids) {
+  const f = FORMULAS_FISICA.find((item) => item.id === id);
+  assert(f !== undefined, `Formula 2° quadrimestre "${id}" presente nel catalogo`);
+  if (!f) continue;
+  const ast = parseEquation(f.formula);
+  assert(ast && ast.type === 'Eq', `[${id}] AST valido`);
+  const vars = Array.from(collectVars(ast)).filter((v) => v !== 'pi' && v !== 'π');
+  for (const v of vars) {
+    const q = getQuantityInfo(v, f);
+    assert(q && q.name && !q.name.startsWith('Grandezza '), `[${id}][var:${v}] Metadato nome specifico (${q.name})`);
+    assert(q && q.unit && q.unit !== 'u.m.', `[${id}][var:${v}] Unità SI definita (${q.unit})`);
+    assert(typeof q.sample === 'number' && Number.isFinite(q.sample) && q.sample > 0, `[${id}][var:${v}] Valore sample positivo (${q.sample})`);
+  }
+}
+
+// Verifica assenza di ID duplicati nell'intero catalogo FORMULAS
+const seenIds = new Set();
+for (const f of FORMULAS) {
+  assert(!seenIds.has(f.id), `ID formula univoco: "${f.id}"`);
+  seenIds.add(f.id);
+}
+
 console.log(`\n========================================`);
 console.log(`Totale asserzioni superate: ${passed}`);
 if (failed > 0) {

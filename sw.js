@@ -1,6 +1,9 @@
-// sw.js — Service Worker per Progressive Web App (PWA) Android e offline.
-// Versione della cache:
-const CACHE_NAME = 'formule-inverse-v2.1';
+// sw.js — Service Worker per Progressive Web App (PWA) 100% offline per aula e tablet.
+// Strategia:
+//  - Navigazioni / HTML: Network-First con fallback istantaneo alla cache offline
+//  - Bundle JS, CSS, icone e asset statici: Cache-First con aggiornamento in cache
+
+const CACHE_NAME = 'formule-inverse-v2.2.0';
 
 // Risorse statiche core da pre-memorizzare nella cache all'installazione
 const PRECACHE_ASSETS = [
@@ -14,6 +17,7 @@ const PRECACHE_ASSETS = [
   './icons/icon-maskable-192.png',
   './icons/icon-maskable-512.png',
   './icons/icon.svg',
+  './icons/icon-maskable.svg',
   './icons/favicon-32.png',
   './icons/apple-touch-icon.png'
 ];
@@ -40,40 +44,64 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Fetch: strategia Stale-While-Revalidate per file locali e cache-first offline
+function isHtmlRequest(request, url) {
+  if (request.mode === 'navigate') return true;
+  const accept = request.headers.get('accept') || '';
+  if (accept.includes('text/html')) return true;
+  return url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+}
+
+// Fetch: Network-First per HTML; Cache-First per bundle, CSS, icone e asset
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-
-  // Ignora le richieste a schemi non-http (es. chrome-extension, file)
   if (!url.protocol.startsWith('http')) return;
 
+  // 1. HTML / Navigazioni: Network-First (sempre aggiornato online, 100% offline-ready)
+  if (isHtmlRequest(event.request, url)) {
+    event.respondWith(
+      fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => {
+          return caches.match(event.request).then((cached) => {
+            return cached || caches.match('./index.html');
+          });
+        })
+    );
+    return;
+  }
+
+  // 2. Bundle, CSS, icone, font e altri asset: Cache-First
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      // Se presente in cache, restituisci subito e aggiorna in background (Stale-While-Revalidate)
-      const fetchPromise = fetch(event.request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => {
-            cache.put(event.request, responseToCache);
-          });
-        }
-        return networkResponse;
-      }).catch(() => {
-        // Rete non disponibile: se non abbiamo cachedResponse, tenta fallback su index.html per navigazioni
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-        return null;
-      });
-
-      return cachedResponse || fetchPromise;
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+      return fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, responseToCache);
+            });
+          }
+          return networkResponse;
+        })
+        .catch(() => null);
     })
   );
 });
 
-// Permette all'app di forzare l'aggiornamento
+// Permette all'app di forzare l'attivazione immediata di una nuova versione
 self.addEventListener('message', (event) => {
   if (event.data && event.data.action === 'skipWaiting') {
     self.skipWaiting();

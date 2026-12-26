@@ -268,6 +268,27 @@ export const PHYSICAL_QUANTITIES = {
   m_solv: { name: 'Massa del solvente', unit: 'kg', sample: 1.0 },
   P0: { name: 'Tensione di vapore solvente puro', unit: 'Pa', sample: 3170 },
   P1: { name: 'Tensione di vapore soluzione', unit: 'Pa', sample: 3100 },
+
+  // --- Pack 2° Quadrimestre (Termodinamica, Onde, Elettromagnetismo, Biennio) ---
+  v_rms: { name: 'Velocità quadratica media', unit: 'm/s', sample: 480 },
+  Km: { name: 'Energia cinetica media molecolare', unit: 'J', sample: 6.21e-21 },
+  kB: { name: 'Costante di Boltzmann', unit: 'J/K', sample: 1.381e-23 },
+  Qc: { name: 'Calore ceduto alla sorgente fredda', unit: 'J', sample: 600 },
+  Qa: { name: 'Calore assorbito dalla sorgente calda', unit: 'J', sample: 1000 },
+  dS: { name: 'Variazione di entropia', unit: 'J/K', sample: 4.5 },
+  P_term: { name: 'Potenza termica condotta', unit: 'W', sample: 120 },
+  k_t: { name: 'Conducibilità termica', unit: 'W/(m·K)', sample: 0.8 },
+  D_ott: { name: 'Potere diottrico', unit: 'D (m⁻¹)', sample: 2.5 },
+  Ft: { name: 'Tensione meccanica della corda', unit: 'N', sample: 80 },
+  k_w: { name: "Numero d'onda angolare", unit: 'rad/m', sample: 12.57 },
+  uB: { name: 'Densità di energia magnetica', unit: 'J/m³', sample: 0.1 },
+  N1: { name: 'Numero di spire al primario', unit: 'spire', sample: 200 },
+  N2: { name: 'Numero di spire al secondario', unit: 'spire', sample: 50 },
+  er: { name: 'Errore relativo', unit: 'adimensionale', sample: 0.02 },
+  ea: { name: 'Errore assoluto', unit: 'm', sample: 0.01 },
+  xm: { name: 'Valore medio della misura', unit: 'm', sample: 0.5 },
+  y1: { name: 'Ordinata punto 1', unit: 'm', sample: 2 },
+  y2: { name: 'Ordinata punto 2', unit: 'm', sample: 8 },
 };
 
 /**
@@ -311,23 +332,77 @@ export function getQuantityInfo(symbol, formulaEntry = null) {
   }
 
   if (['R', 'Req', 'R_eq', 'R1', 'R_1', 'R2', 'R_2'].includes(symbol)) {
-    if (topic.includes('elettricita') || topic.includes('circuito') || topic.includes('elettromagnetismo') || formulaId.includes('ohm') || formulaId.includes('resistor')) {
+    if (topic.includes('elettr') || topic.includes('circuit') || formulaId.includes('ohm') || formulaId.includes('resistor') || formulaId.includes('potenza-tensione')) {
       return { name: 'Resistenza elettrica', unit: 'Ω', sample: 10 };
     }
   }
 
   if (['C', 'Ceq', 'C_eq', 'C1', 'C_1', 'C2', 'C_2'].includes(symbol)) {
-    if (topic.includes('elettricita') || topic.includes('circuito') || topic.includes('condensator')) {
+    if (topic.includes('elettr') || topic.includes('circuit') || formulaId.includes('condensator')) {
       return { name: 'Capacità elettrica', unit: 'F', sample: 0.0001 };
     }
   }
 
   if (symbol === 'V' || symbol === 'Delta_V') {
-    if (topic.includes('elettricita') || topic.includes('circuito') || topic.includes('elettromagnetismo') || formulaId.includes('ohm')) {
+    if (topic.includes('elettr') || topic.includes('circuito') || topic.includes('elettromagnetismo') || formulaId.includes('ohm') || formulaId.includes('potenza-tensione')) {
       return { name: 'Differenza di potenziale (tensione)', unit: 'V', sample: 12 };
     }
     if (topic.includes('termo') || topic.includes('fluid') || formulaId.includes('gas') || formulaId.includes('boyle')) {
       return { name: 'Volume', unit: 'm³', sample: 0.04 };
+    }
+    if (topic.includes('geometr')) {
+      return { name: 'Volume', unit: 'm³', sample: 0.12 };
+    }
+  }
+
+  if (symbol === 'V1' || symbol === 'V2') {
+    if (topic.includes('elettromagnetismo') || topic.includes('elettr') || formulaId.includes('trasformatore')) {
+      return { name: symbol === 'V1' ? 'Tensione al primario' : 'Tensione al secondario', unit: 'V', sample: symbol === 'V1' ? 230 : 57.5 };
+    }
+  }
+
+  if (symbol === 'I1' || symbol === 'I2') {
+    if (topic.includes('magnet') || topic.includes('elettr') || formulaId.includes('ampere')) {
+      return { name: symbol === 'I1' ? 'Corrente nel filo 1' : 'Corrente nel filo 2', unit: 'A', sample: symbol === 'I1' ? 5 : 8 };
+    }
+  }
+
+  if (symbol === 'B') {
+    if (topic.includes('geometr') || formulaId.includes('trapezio')) {
+      return { name: 'Base maggiore', unit: 'm', sample: 8 };
+    }
+  }
+
+  if (symbol === 'R') {
+    if (topic.includes('termo') || formulaId.includes('gas') || formulaId.includes('velocita-quadratica')) {
+      return { name: 'Costante universale dei gas', unit: 'J/(mol·K)', sample: 8.314 };
+    }
+    if (topic.includes('ottica') || formulaId.includes('specchio')) {
+      return { name: 'Raggio di curvatura', unit: 'm', sample: 0.4 };
+    }
+  }
+
+  if (symbol === 'f') {
+    if (topic.includes('ottica') || formulaId.includes('diottr') || formulaId.includes('specchio') || formulaId.includes('lenti')) {
+      return { name: 'Distanza focale', unit: 'm', sample: 0.25 };
+    }
+  }
+
+  if (symbol === 'mu') {
+    if (topic.includes('onde') || formulaId.includes('corda')) {
+      return { name: 'Densità lineare di massa', unit: 'kg/m', sample: 0.005 };
+    }
+  }
+
+  if (symbol === 'MM') {
+    if (topic.includes('termo') || formulaId.includes('velocita-quadratica')) {
+      return { name: 'Massa molare (SI)', unit: 'kg/mol', sample: 0.028 };
+    }
+  }
+
+  if (symbol === 'm') {
+    if (topic.includes('algebra') || formulaId.includes('pendenza')) {
+      return { name: 'Coefficiente angolare (pendenza)', unit: 'adimensionale', sample: 2 };
     }
   }
 

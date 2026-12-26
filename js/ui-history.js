@@ -51,6 +51,9 @@ export function pushHistory(entry, isInitial = false, isFailed = false) {
   if (!isInitial && state.quizManager) {
     state.quizManager.onMoveExecuted(!isFailed);
   }
+  if (!isInitial && state.tournamentManager) {
+    state.tournamentManager.onMoveExecuted(!isFailed);
+  }
 }
 
 export function renderHistory() {

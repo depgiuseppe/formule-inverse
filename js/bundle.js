@@ -6840,6 +6840,271 @@
       conditions: ["0 \u2264 x1 \u2264 1"],
       hypotheses: "Soluzione ideale con soluto non volatile; P0 \xE8 la tensione di vapore del solvente puro.",
       latex: "P_1 = x_1 \\cdot P_0"
+    },
+    // ============================ PACK 2° QUADRIMESTRE (1B / 4B / 4F) ============================
+    // --- Termodinamica & Teoria Cinetica (4B / 4F) ---
+    {
+      id: "velocita-quadratica-media",
+      topic: "termodinamica",
+      name: "velocit\xE0 quadratica media (gas perfetto)",
+      formula: "v_rms = sqrt((3*R*T)/MM)",
+      isolate: ["v_rms", "R", "T", "MM"],
+      difficulty: 4,
+      conditions: ["MM > 0", "T \u2265 0"],
+      hypotheses: "Teoria cinetica dei gas perfetti; MM \xE8 la massa molare in kg/mol e T la temperatura assoluta in K.",
+      notes: "Per isolare T o MM occorre elevare al quadrato entrambi i membri.",
+      tags: ["teoria cinetica", "gas perfetti", "velocita molecolare", "termodinamica", "4b", "4f"],
+      latex: "v_{\\text{rms}} = \\sqrt{\\frac{3 \\cdot R \\cdot T}{MM}}"
+    },
+    {
+      id: "energia-cinetica-media-gas",
+      topic: "termodinamica",
+      name: "energia cinetica traslazionale media molecolare",
+      formula: "Km = (3/2)*kB*T",
+      isolate: ["Km", "kB", "T"],
+      difficulty: 2,
+      conditions: ["T \u2265 0"],
+      hypotheses: "Gas perfetto monoatomico in equilibrio termico; kB \xE8 la costante di Boltzmann.",
+      notes: "Collega direttamente la temperatura assoluta T all'energia cinetica media delle molecole.",
+      tags: ["boltzmann", "teoria cinetica", "energia cinetica media", "termodinamica", "4b", "4f"],
+      latex: "K_m = \\frac{3}{2} \\cdot k_B \\cdot T"
+    },
+    {
+      id: "rendimento-macchina-termica",
+      topic: "termodinamica",
+      name: "rendimento di una macchina termica (calori)",
+      formula: "eta = 1 - Qc/Qa",
+      isolate: ["eta", "Qc", "Qa"],
+      difficulty: 3,
+      conditions: ["Qa \u2260 0", "Qa > 0"],
+      hypotheses: "Macchina termica ciclica: Qa \xE8 il calore assorbito dalla sorgente calda, Qc il valore assoluto del calore ceduto alla sorgente fredda.",
+      notes: "Richiede il trasporto di termini additivi e la gestione del segno meno.",
+      tags: ["rendimento", "macchina termica", "secondo principio", "termodinamica", "carnot", "4b", "4f"],
+      latex: "\\eta = 1 - \\frac{Q_c}{Q_a}"
+    },
+    {
+      id: "variazione-entropia",
+      topic: "termodinamica",
+      name: "variazione di entropia (Clausius)",
+      formula: "dS = Q/T",
+      isolate: ["dS", "Q", "T"],
+      difficulty: 2,
+      conditions: ["T > 0"],
+      hypotheses: "Trasformazione reversibile isoterma alla temperatura assoluta T (in Kelvin).",
+      notes: "Definizione termodinamica della variazione di entropia.",
+      tags: ["entropia", "clausius", "secondo principio", "termodinamica", "4b", "4f"],
+      latex: "\\Delta S = \\frac{Q}{T}"
+    },
+    {
+      id: "conduzione-fourier",
+      topic: "termologia",
+      name: "legge di Fourier (conduzione termica)",
+      formula: "P_term = (k_t*A*dT)/d",
+      isolate: ["P_term", "k_t", "A", "dT", "d"],
+      difficulty: 3,
+      conditions: ["d > 0"],
+      hypotheses: "Conduzione stazionaria attraverso una lastra piana di area A, spessore d e conducibilit\xE0 termica k_t.",
+      notes: "P_term = Q/\u0394t \xE8 la potenza termica trasmessa per conduzione (in Watt).",
+      tags: ["fourier", "conduzione", "calore", "trasmissione calore", "termologia", "4b", "4f"],
+      latex: "P_{\\text{term}} = \\frac{k_t \\cdot A \\cdot \\Delta T}{d}"
+    },
+    // --- Onde & Ottica (4B / 4F) ---
+    {
+      id: "potere-diottrico",
+      topic: "ottica",
+      name: "potere diottrico di una lente",
+      formula: "D_ott = 1/f",
+      isolate: ["D_ott", "f"],
+      difficulty: 2,
+      conditions: ["f \u2260 0"],
+      hypotheses: "Lente sottile in aria con distanza focale f espressa in metri; D_ott si misura in diottrie (m\u207B\xB9).",
+      notes: "Esercizio ideale per applicare la regola dei reciproci.",
+      tags: ["diottrie", "lente", "ottica geometrica", "fuoco", "4b", "4f"],
+      latex: "D_{\\text{ott}} = \\frac{1}{f}"
+    },
+    {
+      id: "specchio-sferico-fuoco",
+      topic: "ottica",
+      name: "distanza focale di uno specchio sferico",
+      formula: "f = R/2",
+      isolate: ["f", "R"],
+      difficulty: 1,
+      conditions: [],
+      hypotheses: "Approssimazione parassiale (raggi vicini all'asse ottico); R \xE8 il raggio di curvatura dello specchio.",
+      notes: "Formula diretta con costante numerica al denominatore.",
+      tags: ["specchio sferico", "fuoco", "curvatura", "ottica", "4b", "4f"],
+      latex: "f = \\frac{R}{2}"
+    },
+    {
+      id: "velocita-onda-corda",
+      topic: "onde e acustica",
+      name: "velocit\xE0 di un'onda su una corda tesa",
+      formula: "v = sqrt(Ft/mu)",
+      isolate: ["v", "Ft", "mu"],
+      difficulty: 3,
+      conditions: ["mu > 0", "Ft \u2265 0"],
+      hypotheses: "Onda meccanica trasversale su corda di tensione Ft e densit\xE0 lineare di massa mu (kg/m).",
+      notes: "Per ricavare Ft o mu \xE8 necessario elevare al quadrato entrambi i membri.",
+      tags: ["onde", "corda", "tensione", "densita lineare", "acustica", "4b", "4f"],
+      latex: "v = \\sqrt{\\frac{F_t}{\\mu}}"
+    },
+    {
+      id: "numero-onda",
+      topic: "onde e acustica",
+      name: "numero d'onda angolare",
+      formula: "k_w = (2*pi)/lam",
+      isolate: ["k_w", "lam"],
+      difficulty: 2,
+      conditions: ["lam > 0"],
+      hypotheses: "Onda armonica piana di lunghezza d'onda lam; k_w rappresenta la variazione di fase per unit\xE0 di lunghezza (rad/m).",
+      notes: "Analogo spaziale della pulsazione \u03C9 = 2\u03C0/T.",
+      tags: ["numero d onda", "onde armoniche", "lunghezza d onda", "4b", "4f"],
+      latex: "k_w = \\frac{2 \\cdot \\pi}{\\lambda}"
+    },
+    // --- Elettromagnetismo & Circuiti (4B / 4F / Triennio) ---
+    {
+      id: "potenza-tensione-resistenza",
+      topic: "circuiti elettrici",
+      name: "potenza elettrica dissipata (tensione e resistenza)",
+      formula: "P = V^2/R",
+      isolate: ["P", "V", "R"],
+      difficulty: 3,
+      conditions: ["R > 0"],
+      hypotheses: "Resistore ohmico alimentato a tensione costante V; equivalente a P = V\xB7I combinata con la prima legge di Ohm.",
+      notes: "Per ricavare V si moltiplica per R e si estrae la radice quadrata.",
+      tags: ["potenza elettrica", "joule", "ohm", "circuiti", "resistenza", "tensione"],
+      latex: "P = \\frac{V^2}{R}"
+    },
+    {
+      id: "forza-lorentz-ortogonale",
+      topic: "magnetostatica",
+      name: "forza di Lorentz (velocit\xE0 ortogonale al campo)",
+      formula: "F = q*v*B",
+      isolate: ["F", "q", "v", "B"],
+      difficulty: 2,
+      conditions: [],
+      hypotheses: "Particella di carica q che entra perpendicolarmente (\u03B8 = 90\xB0) in un campo magnetico uniforme B.",
+      notes: "Caso fondamentale del moto circolare uniforme in campo magnetico.",
+      tags: ["lorentz", "campo magnetico", "carica", "magnetostatica", "elettromagnetismo"],
+      latex: "F = q \\cdot v \\cdot B"
+    },
+    {
+      id: "energia-condensatore-carica",
+      topic: "elettrostatica",
+      name: "energia di un condensatore (carica e capacit\xE0)",
+      formula: "U = Q^2/(2*C)",
+      isolate: ["U", "Q", "C"],
+      difficulty: 3,
+      conditions: ["C > 0"],
+      hypotheses: "Condensatore isolato di capacit\xE0 C carico con carica Q; ottenuta da U = \xBDCV\xB2 usando Q = CV.",
+      notes: "Per ricavare Q occorre isolare Q\xB2 e applicare la radice quadrata.",
+      tags: ["condensatore", "energia elettrostatica", "capacita", "carica"],
+      latex: "U = \\frac{Q^2}{2 \\cdot C}"
+    },
+    {
+      id: "densita-energia-magnetica",
+      topic: "elettromagnetismo",
+      name: "densit\xE0 di energia del campo magnetico",
+      formula: "uB = B^2/(2*mu0)",
+      isolate: ["uB", "B", "mu0"],
+      difficulty: 3,
+      conditions: ["mu0 > 0"],
+      hypotheses: "Campo magnetico B nel vuoto (permeabilit\xE0 magnetica mu0).",
+      notes: "Complementare alla densit\xE0 di energia elettrica u_E = \xBD\u03B5\u2080E\xB2.",
+      tags: ["energia magnetica", "campo magnetico", "maxwell", "elettromagnetismo"],
+      latex: "u_B = \\frac{B^2}{2 \\cdot \\mu_0}"
+    },
+    {
+      id: "forza-ampere-fili",
+      topic: "magnetostatica",
+      name: "forza magnetica tra due fili paralleli (Amp\xE8re)",
+      formula: "F = (mu0*I1*I2*L)/(2*pi*d)",
+      isolate: ["F", "I1", "I2", "L", "d"],
+      difficulty: 4,
+      conditions: ["d > 0"],
+      hypotheses: "Due fili rettilinei paralleli di lunghezza L a distanza d percorsi da correnti I1 e I2.",
+      notes: "Alla base della storica definizione dell'ampere nel Sistema Internazionale.",
+      tags: ["ampere", "fili paralleli", "forza magnetica", "corrente", "magnetostatica"],
+      latex: "F = \\frac{\\mu_0 \\cdot I_1 \\cdot I_2 \\cdot L}{2 \\cdot \\pi \\cdot d}"
+    },
+    {
+      id: "trasformatore-ideale",
+      topic: "elettromagnetismo",
+      name: "legge del trasformatore ideale",
+      formula: "V1/V2 = N1/N2",
+      isolate: ["V1", "V2", "N1", "N2"],
+      difficulty: 3,
+      conditions: ["V2 \u2260 0", "N2 \u2260 0"],
+      hypotheses: "Trasformatore ideale senza perdite con N1 spire al primario e N2 spire al secondario.",
+      notes: "Proporzione fisica perfetta per esercitare moltiplicazione incrociata e reciproci.",
+      tags: ["trasformatore", "induzione", "spire", "tensione alternata", "elettromagnetismo"],
+      latex: "\\frac{V_1}{V_2} = \\frac{N_1}{N_2}"
+    },
+    // --- Biennio 1B: Misure, Geometria & Algebra (2° quadrimestre) ---
+    {
+      id: "errore-relativo-misura",
+      topic: "proporzionalit\xE0",
+      name: "errore relativo di una misura",
+      formula: "er = ea/xm",
+      isolate: ["er", "ea", "xm"],
+      difficulty: 1,
+      conditions: ["xm \u2260 0"],
+      hypotheses: "Teoria degli errori sperimentali: ea \xE8 l'errore assoluto e xm il valore medio della misura.",
+      notes: "Fondamentale per il laboratorio di fisica del biennio (1B).",
+      tags: ["errore relativo", "errore assoluto", "misura", "incertezza", "laboratorio", "1b"],
+      latex: "e_r = \\frac{e_a}{x_m}"
+    },
+    {
+      id: "area-trapezio",
+      topic: "geometria",
+      name: "area del trapezio",
+      formula: "A = ((B + b)*h)/2",
+      isolate: ["A", "B", "b", "h"],
+      difficulty: 3,
+      conditions: ["h > 0"],
+      hypotheses: "Trapezio di base maggiore B, base minore b e altezza h.",
+      notes: "Classico esercizio del biennio: per ricavare B o b occorre prima eliminare il 2 e poi dividere per h.",
+      tags: ["trapezio", "area", "geometria", "biennio", "1b"],
+      latex: "A = \\frac{(B + b) \\cdot h}{2}"
+    },
+    {
+      id: "volume-cilindro",
+      topic: "geometria",
+      name: "volume del cilindro",
+      formula: "V = pi*r^2*h",
+      isolate: ["V", "r", "h"],
+      difficulty: 3,
+      conditions: ["r > 0", "h > 0"],
+      hypotheses: "Cilindro circolare retto di raggio di base r e altezza h.",
+      notes: "Per ricavare r serve dividere per \u03C0\xB7h ed estrarre la radice quadrata.",
+      tags: ["cilindro", "volume", "geometria solida", "biennio", "1b"],
+      latex: "V = \\pi \\cdot r^2 \\cdot h"
+    },
+    {
+      id: "volume-sfera",
+      topic: "geometria",
+      name: "volume della sfera",
+      formula: "V = (4/3)*pi*r^3",
+      isolate: ["V", "r"],
+      difficulty: 4,
+      conditions: ["r \u2265 0"],
+      hypotheses: "Sfera di raggio r.",
+      notes: "Richiede l'estrazione della radice cubica per isolare il raggio r.",
+      tags: ["sfera", "volume", "radice cubica", "geometria solida", "biennio", "1b"],
+      latex: "V = \\frac{4}{3} \\cdot \\pi \\cdot r^3"
+    },
+    {
+      id: "pendenza-retta",
+      topic: "algebra",
+      name: "coefficiente angolare della retta per due punti",
+      formula: "m = (y2 - y1)/(x2 - x1)",
+      isolate: ["m", "y2", "y1", "x2", "x1"],
+      difficulty: 3,
+      conditions: ["x2 - x1 \u2260 0"],
+      hypotheses: "Piano cartesiano: retta non verticale passante per P1(x1, y1) e P2(x2, y2).",
+      notes: "Collega algebra lineare, geometria analitica e velocit\xE0 media in fisica.",
+      tags: ["retta", "pendenza", "coefficiente angolare", "piano cartesiano", "algebra", "1b"],
+      latex: "m = \\frac{y_2 - y_1}{x_2 - x_1}"
     }
   ];
 
@@ -9900,7 +10165,27 @@
     m_mol: { name: "Molalit\xE0", unit: "mol/kg", sample: 0.5 },
     m_solv: { name: "Massa del solvente", unit: "kg", sample: 1 },
     P0: { name: "Tensione di vapore solvente puro", unit: "Pa", sample: 3170 },
-    P1: { name: "Tensione di vapore soluzione", unit: "Pa", sample: 3100 }
+    P1: { name: "Tensione di vapore soluzione", unit: "Pa", sample: 3100 },
+    // --- Pack 2° Quadrimestre (Termodinamica, Onde, Elettromagnetismo, Biennio) ---
+    v_rms: { name: "Velocit\xE0 quadratica media", unit: "m/s", sample: 480 },
+    Km: { name: "Energia cinetica media molecolare", unit: "J", sample: 621e-23 },
+    kB: { name: "Costante di Boltzmann", unit: "J/K", sample: 1381e-26 },
+    Qc: { name: "Calore ceduto alla sorgente fredda", unit: "J", sample: 600 },
+    Qa: { name: "Calore assorbito dalla sorgente calda", unit: "J", sample: 1e3 },
+    dS: { name: "Variazione di entropia", unit: "J/K", sample: 4.5 },
+    P_term: { name: "Potenza termica condotta", unit: "W", sample: 120 },
+    k_t: { name: "Conducibilit\xE0 termica", unit: "W/(m\xB7K)", sample: 0.8 },
+    D_ott: { name: "Potere diottrico", unit: "D (m\u207B\xB9)", sample: 2.5 },
+    Ft: { name: "Tensione meccanica della corda", unit: "N", sample: 80 },
+    k_w: { name: "Numero d'onda angolare", unit: "rad/m", sample: 12.57 },
+    uB: { name: "Densit\xE0 di energia magnetica", unit: "J/m\xB3", sample: 0.1 },
+    N1: { name: "Numero di spire al primario", unit: "spire", sample: 200 },
+    N2: { name: "Numero di spire al secondario", unit: "spire", sample: 50 },
+    er: { name: "Errore relativo", unit: "adimensionale", sample: 0.02 },
+    ea: { name: "Errore assoluto", unit: "m", sample: 0.01 },
+    xm: { name: "Valore medio della misura", unit: "m", sample: 0.5 },
+    y1: { name: "Ordinata punto 1", unit: "m", sample: 2 },
+    y2: { name: "Ordinata punto 2", unit: "m", sample: 8 }
   };
   function getQuantityInfo(symbol, formulaEntry = null) {
     if (symbol === "\xB1") {
@@ -9933,21 +10218,67 @@
       return { name: symbol === "c1" ? "Cateto 1" : "Cateto 2", unit: "m", sample: symbol === "c1" ? 3 : 4 };
     }
     if (["R", "Req", "R_eq", "R1", "R_1", "R2", "R_2"].includes(symbol)) {
-      if (topic.includes("elettricita") || topic.includes("circuito") || topic.includes("elettromagnetismo") || formulaId.includes("ohm") || formulaId.includes("resistor")) {
+      if (topic.includes("elettr") || topic.includes("circuit") || formulaId.includes("ohm") || formulaId.includes("resistor") || formulaId.includes("potenza-tensione")) {
         return { name: "Resistenza elettrica", unit: "\u03A9", sample: 10 };
       }
     }
     if (["C", "Ceq", "C_eq", "C1", "C_1", "C2", "C_2"].includes(symbol)) {
-      if (topic.includes("elettricita") || topic.includes("circuito") || topic.includes("condensator")) {
+      if (topic.includes("elettr") || topic.includes("circuit") || formulaId.includes("condensator")) {
         return { name: "Capacit\xE0 elettrica", unit: "F", sample: 1e-4 };
       }
     }
     if (symbol === "V" || symbol === "Delta_V") {
-      if (topic.includes("elettricita") || topic.includes("circuito") || topic.includes("elettromagnetismo") || formulaId.includes("ohm")) {
+      if (topic.includes("elettr") || topic.includes("circuito") || topic.includes("elettromagnetismo") || formulaId.includes("ohm") || formulaId.includes("potenza-tensione")) {
         return { name: "Differenza di potenziale (tensione)", unit: "V", sample: 12 };
       }
       if (topic.includes("termo") || topic.includes("fluid") || formulaId.includes("gas") || formulaId.includes("boyle")) {
         return { name: "Volume", unit: "m\xB3", sample: 0.04 };
+      }
+      if (topic.includes("geometr")) {
+        return { name: "Volume", unit: "m\xB3", sample: 0.12 };
+      }
+    }
+    if (symbol === "V1" || symbol === "V2") {
+      if (topic.includes("elettromagnetismo") || topic.includes("elettr") || formulaId.includes("trasformatore")) {
+        return { name: symbol === "V1" ? "Tensione al primario" : "Tensione al secondario", unit: "V", sample: symbol === "V1" ? 230 : 57.5 };
+      }
+    }
+    if (symbol === "I1" || symbol === "I2") {
+      if (topic.includes("magnet") || topic.includes("elettr") || formulaId.includes("ampere")) {
+        return { name: symbol === "I1" ? "Corrente nel filo 1" : "Corrente nel filo 2", unit: "A", sample: symbol === "I1" ? 5 : 8 };
+      }
+    }
+    if (symbol === "B") {
+      if (topic.includes("geometr") || formulaId.includes("trapezio")) {
+        return { name: "Base maggiore", unit: "m", sample: 8 };
+      }
+    }
+    if (symbol === "R") {
+      if (topic.includes("termo") || formulaId.includes("gas") || formulaId.includes("velocita-quadratica")) {
+        return { name: "Costante universale dei gas", unit: "J/(mol\xB7K)", sample: 8.314 };
+      }
+      if (topic.includes("ottica") || formulaId.includes("specchio")) {
+        return { name: "Raggio di curvatura", unit: "m", sample: 0.4 };
+      }
+    }
+    if (symbol === "f") {
+      if (topic.includes("ottica") || formulaId.includes("diottr") || formulaId.includes("specchio") || formulaId.includes("lenti")) {
+        return { name: "Distanza focale", unit: "m", sample: 0.25 };
+      }
+    }
+    if (symbol === "mu") {
+      if (topic.includes("onde") || formulaId.includes("corda")) {
+        return { name: "Densit\xE0 lineare di massa", unit: "kg/m", sample: 5e-3 };
+      }
+    }
+    if (symbol === "MM") {
+      if (topic.includes("termo") || formulaId.includes("velocita-quadratica")) {
+        return { name: "Massa molare (SI)", unit: "kg/mol", sample: 0.028 };
+      }
+    }
+    if (symbol === "m") {
+      if (topic.includes("algebra") || formulaId.includes("pendenza")) {
+        return { name: "Coefficiente angolare (pendenza)", unit: "adimensionale", sample: 2 };
       }
     }
     if (symbol === "T") {
@@ -12930,8 +13261,10 @@ ricava la grandezza incognita: $\\mathbf{${ex.latexTarget}}$.
       header: {
         quiz_dashboard: "\u{1F3C6} Quiz & Badge",
         quiz_dashboard_title: "Apri Dashboard Quiz e Badge di Maestria",
+        tournament: "\u{1F3C5} Torneo di Classe",
+        tournament_title: "Avvia Sfida a tempo o consulta la Classifica Locale di Classe",
         install_pwa: "\u{1F4F2} Installa App",
-        install_pwa_title: "Installa l'applicazione sul tuo dispositivo Android",
+        install_pwa_title: "Installa l'applicazione per usarla 100% offline su tablet o smartphone",
         theme_dark: "\u{1F319} Modalit\xE0 scura",
         theme_light: "\u2600\uFE0F Modalit\xE0 chiara",
         theme_aria: "Cambia tema chiaro/scuro",
@@ -13287,6 +13620,31 @@ ricava la grandezza incognita: $\\mathbf{${ex.latexTarget}}$.
         steps: "Passaggi",
         calc: "Calcolo",
         aria: "Navigazione rapida sezioni mobile"
+      },
+      tournament: {
+        modal_title: "\u{1F3C5} Sfida / Torneo di Classe",
+        modal_subtitle: "Sfida a tempo con moltiplicatore combo (x1 \u2192 x2 \u2192 x3) e Classifica Locale di Classe",
+        tab_setup: "\u{1F3AE} Nuova Sfida",
+        tab_board: "\u{1F3C6} Classifica di Classe",
+        player_label: "Nickname o Iniziali Studente",
+        player_placeholder: "es. Marco R. oppure M.R. (4B)",
+        mode_label: "Formato Sfida",
+        level_label: "Livello Scolastico",
+        level_biennio: "\u{1F4D8} Biennio (1\xB0-2\xB0)",
+        level_triennio: "\u{1F4D7} Triennio (3\xB0-5\xB0)",
+        level_all: "\u{1F30D} Tutto",
+        sound_label: "\u{1F50A} Effetti sonori combo e countdown",
+        btn_start: "\u{1F680} Inizia Torneo!",
+        btn_hint: "\u{1F4A1} Aiuto Passo-Passo",
+        btn_skip: "\u23ED\uFE0F Salta",
+        btn_board: "\u{1F3C6} Classifica",
+        btn_finish: "\u{1F3C1} Termina",
+        btn_copy_board: "\u{1F4CB} Copia Classifica",
+        btn_export_csv: "\u{1F4CA} Esporta CSV",
+        btn_clear_board: "\u{1F5D1}\uFE0F Svuota",
+        confirm_clear_board: "Vuoi davvero svuotare la Classifica Locale di Classe su questo dispositivo?",
+        btn_play_again: "\u{1F504} Gioca Ancora",
+        btn_copy_result: "\u{1F4CB} Copia Risultato"
       }
     },
     en: {
@@ -13298,8 +13656,10 @@ ricava la grandezza incognita: $\\mathbf{${ex.latexTarget}}$.
       header: {
         quiz_dashboard: "\u{1F3C6} Quiz & Badges",
         quiz_dashboard_title: "Open Quiz Dashboard and Mastery Badges",
+        tournament: "\u{1F3C5} Class Tournament",
+        tournament_title: "Start a timed Classroom Challenge or view the local Class Leaderboard",
         install_pwa: "\u{1F4F2} Install App",
-        install_pwa_title: "Install the application on your Android device",
+        install_pwa_title: "Install the application for 100% offline use on tablet or mobile",
         theme_dark: "\u{1F319} Dark mode",
         theme_light: "\u2600\uFE0F Light mode",
         theme_aria: "Toggle dark/light theme",
@@ -13655,6 +14015,31 @@ ricava la grandezza incognita: $\\mathbf{${ex.latexTarget}}$.
         steps: "Steps",
         calc: "Calc",
         aria: "Mobile quick section navigation"
+      },
+      tournament: {
+        modal_title: "\u{1F3C5} Classroom Challenge / Tournament",
+        modal_subtitle: "Timed challenge with combo streak multiplier (x1 \u2192 x2 \u2192 x3) and local Class Leaderboard",
+        tab_setup: "\u{1F3AE} New Challenge",
+        tab_board: "\u{1F3C6} Class Leaderboard",
+        player_label: "Student Nickname or Initials",
+        player_placeholder: "e.g. Alex R. or A.R. (Grade 11)",
+        mode_label: "Challenge Format",
+        level_label: "School Level",
+        level_biennio: "\u{1F4D8} Lower High (Yr 1-2)",
+        level_triennio: "\u{1F4D7} Upper High (Yr 3-5)",
+        level_all: "\u{1F30D} Full Catalog",
+        sound_label: "\u{1F50A} Combo & countdown sound effects",
+        btn_start: "\u{1F680} Start Tournament!",
+        btn_hint: "\u{1F4A1} Step-by-Step Hint",
+        btn_skip: "\u23ED\uFE0F Skip",
+        btn_board: "\u{1F3C6} Leaderboard",
+        btn_finish: "\u{1F3C1} Finish",
+        btn_copy_board: "\u{1F4CB} Copy Leaderboard",
+        btn_export_csv: "\u{1F4CA} Export CSV",
+        btn_clear_board: "\u{1F5D1}\uFE0F Clear",
+        confirm_clear_board: "Are you sure you want to clear the local Class Leaderboard on this device?",
+        btn_play_again: "\u{1F504} Play Again",
+        btn_copy_result: "\u{1F4CB} Copy Score"
       }
     }
   };
@@ -13766,11 +14151,955 @@ ricava la grandezza incognita: $\\mathbf{${ex.latexTarget}}$.
     });
   }
 
+  // js/tournament.js
+  var TOURNAMENT_STORAGE_KEY = "formuleInverse.classLeaderboard";
+  var TOURNAMENT_PLAYER_KEY = "formuleInverse.lastPlayerName";
+  var TOURNAMENT_MODES = {
+    blitz90: {
+      id: "blitz90",
+      icon: "\u26A1",
+      name: "Blitz 90s",
+      durationSeconds: 90,
+      targetCount: null,
+      // illimitato finché non scade il timer
+      minDifficulty: 1,
+      maxDifficulty: 4,
+      scoreFactor: 1,
+      description: "90 secondi al cardiopalma: ricava quante pi\xF9 formule inverse puoi!"
+    },
+    marathon10: {
+      id: "marathon10",
+      icon: "\u{1F3C3}",
+      name: "Maratona 10 Formule",
+      durationSeconds: 300,
+      targetCount: 10,
+      minDifficulty: 1,
+      maxDifficulty: 4,
+      scoreFactor: 1.15,
+      description: "10 formule consecutive in 5 minuti: conta sia la precisione sia la combo!"
+    },
+    esame: {
+      id: "esame",
+      icon: "\u{1F393}",
+      name: "Esame di Stato (Avanzato)",
+      durationSeconds: 480,
+      targetCount: 8,
+      minDifficulty: 3,
+      maxDifficulty: 5,
+      scoreFactor: 1.5,
+      description: "8 formule avanzate (potenze, radici, frazioni composte) con bonus x1.5."
+    }
+  };
+  var BIENNIO_TOPICS = /* @__PURE__ */ new Set([
+    "cinematica",
+    "dinamica",
+    "lavoro, energia e potenza",
+    "pressione e fluidostatica",
+    "termologia",
+    "elettricit\xE0",
+    "geometria",
+    "proporzionalit\xE0",
+    "algebra"
+  ]);
+  var TRIENNIO_TOPICS = /* @__PURE__ */ new Set([
+    "quantit\xE0 di moto e urti",
+    "corpo rigido e gravitazione",
+    "idrodinamica",
+    "termodinamica",
+    "onde e acustica",
+    "elettrostatica",
+    "magnetostatica",
+    "circuiti elettrici",
+    "elettromagnetismo",
+    "ottica",
+    "relativit\xE0",
+    "fisica moderna",
+    "astrofisica",
+    "chimica"
+  ]);
+  var SCHOOL_LEVELS = {
+    biennio: { id: "biennio", icon: "\u{1F4D8}", name: "Biennio (1\xB0-2\xB0 anno)" },
+    triennio: { id: "triennio", icon: "\u{1F4D7}", name: "Triennio (3\xB0-5\xB0 anno)" },
+    all: { id: "all", icon: "\u{1F30D}", name: "Tutto il Catalogo" }
+  };
+  function getComboMultiplier(streak) {
+    const s = Math.max(0, Number(streak) || 0);
+    if (s >= 4) return 3;
+    if (s >= 2) return 2;
+    return 1;
+  }
+  function calculateRoundScore({
+    difficulty = 2,
+    streakAfterSolve = 1,
+    modeId = "blitz90",
+    optimalSteps = 2,
+    performedSteps = 2,
+    mistakesOnFormula = 0,
+    usedHint = false
+  } = {}) {
+    const mode = TOURNAMENT_MODES[modeId] || TOURNAMENT_MODES.blitz90;
+    const mult = getComboMultiplier(streakAfterSolve);
+    const diffBase = 80 + Math.max(1, Math.min(5, Number(difficulty) || 1)) * 20;
+    const efficiencyBonus = performedSteps <= Math.max(1, optimalSteps) ? 25 : 0;
+    const cleanBonus = mistakesOnFormula === 0 && !usedHint ? 15 : 0;
+    const hintPenalty = usedHint ? 0.75 : 1;
+    const raw = (diffBase + efficiencyBonus + cleanBonus) * mult * mode.scoreFactor * hintPenalty;
+    return {
+      points: Math.max(10, Math.round(raw)),
+      multiplier: mult,
+      efficiencyBonus,
+      cleanBonus
+    };
+  }
+  function calculateAccuracy(validMoves, totalMoves, solvedCount = 0, skippedCount = 0) {
+    const moveDenom = Math.max(0, Number(totalMoves) || 0);
+    const roundDenom = Math.max(0, (Number(solvedCount) || 0) + (Number(skippedCount) || 0));
+    if (moveDenom === 0 && roundDenom === 0) return 100;
+    const moveAcc = moveDenom > 0 ? Math.min(1, Math.max(0, validMoves) / moveDenom) : 1;
+    const roundAcc = roundDenom > 0 ? Math.min(1, Math.max(0, solvedCount) / roundDenom) : 1;
+    const combined = moveDenom > 0 && roundDenom > 0 ? 0.6 * moveAcc + 0.4 * roundAcc : moveDenom > 0 ? moveAcc : roundAcc;
+    return Math.max(0, Math.min(100, Math.round(combined * 100)));
+  }
+  function formatCountdown(totalSeconds) {
+    const s = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+    const mins = String(Math.floor(s / 60)).padStart(2, "0");
+    const secs = String(s % 60).padStart(2, "0");
+    return `${mins}:${secs}`;
+  }
+  function matchesSchoolLevel(formulaEntry, schoolLevel = "all") {
+    if (!formulaEntry) return false;
+    if (schoolLevel === "all") return true;
+    const topic = String(formulaEntry.topic || "").toLowerCase();
+    const diff = Number(formulaEntry.difficulty) || 1;
+    if (schoolLevel === "biennio") {
+      return BIENNIO_TOPICS.has(topic) && diff <= 3;
+    }
+    if (schoolLevel === "triennio") {
+      return TRIENNIO_TOPICS.has(topic) || diff >= 3;
+    }
+    return true;
+  }
+  var _poolCache = /* @__PURE__ */ new Map();
+  function getTournamentPool(modeId = "blitz90", schoolLevel = "all") {
+    const mode = TOURNAMENT_MODES[modeId] || TOURNAMENT_MODES.blitz90;
+    const cacheKey = `${mode.id}|${schoolLevel}`;
+    if (_poolCache.has(cacheKey)) {
+      return _poolCache.get(cacheKey);
+    }
+    const candidates = [];
+    for (const f of FORMULAS) {
+      if (!matchesSchoolLevel(f, schoolLevel)) continue;
+      const diff = Number(f.difficulty) || 1;
+      if (diff < mode.minDifficulty || diff > mode.maxDifficulty) continue;
+      if (!Array.isArray(f.isolate) || f.isolate.length === 0) continue;
+      let eq;
+      try {
+        eq = parseEquation(f.formula);
+      } catch {
+        continue;
+      }
+      for (const targetVar of f.isolate) {
+        if (isGoalReached(eq, targetVar)) continue;
+        const sol = solveFormulaSteps(f.formula, targetVar);
+        if (!sol || !sol.success || !sol.steps || sol.steps.length === 0) continue;
+        if (mode.id === "blitz90" && sol.steps.length > 5) continue;
+        if (mode.id === "esame" && sol.steps.length < 3) continue;
+        candidates.push({
+          formulaEntry: f,
+          targetVar,
+          optimalSteps: sol.steps.length,
+          difficulty: diff
+        });
+      }
+    }
+    if (candidates.length < 5) {
+      for (const f of FORMULAS) {
+        if (schoolLevel !== "all" && !matchesSchoolLevel(f, schoolLevel)) continue;
+        if (!Array.isArray(f.isolate)) continue;
+        let eq;
+        try {
+          eq = parseEquation(f.formula);
+        } catch {
+          continue;
+        }
+        for (const targetVar of f.isolate) {
+          if (isGoalReached(eq, targetVar)) continue;
+          if (candidates.some((c) => c.formulaEntry.id === f.id && c.targetVar === targetVar)) continue;
+          const sol = solveFormulaSteps(f.formula, targetVar);
+          if (!sol || !sol.success || !sol.steps || sol.steps.length === 0) continue;
+          candidates.push({
+            formulaEntry: f,
+            targetVar,
+            optimalSteps: sol.steps.length,
+            difficulty: Number(f.difficulty) || 1
+          });
+        }
+      }
+    }
+    _poolCache.set(cacheKey, candidates);
+    return candidates;
+  }
+  function pickNextTournamentExercise(modeId = "blitz90", schoolLevel = "all", usedKeys = /* @__PURE__ */ new Set()) {
+    const pool = getTournamentPool(modeId, schoolLevel);
+    if (pool.length === 0) {
+      const f = FORMULAS[0];
+      return {
+        formulaEntry: f,
+        targetVar: f.isolate[1] || f.isolate[0],
+        optimalSteps: 2,
+        difficulty: f.difficulty || 1
+      };
+    }
+    const unused = pool.filter((c) => !usedKeys.has(`${c.formulaEntry.id}::${c.targetVar}`));
+    const source = unused.length > 0 ? unused : pool;
+    const idx = Math.floor(Math.random() * source.length);
+    return source[idx];
+  }
+  function buildStepByStepHint(currentEq, targetVar, formulaStr = "") {
+    let nextActionText = "";
+    let nextReason = "";
+    if (currentEq && targetVar) {
+      try {
+        const sug = suggestNextStep(currentEq, targetVar);
+        if (sug && sug.found && sug.action) {
+          nextActionText = sug.action.label || "";
+          nextReason = sug.reason || "";
+        }
+      } catch (_) {
+      }
+    }
+    let fullSteps = [];
+    let finalPretty = "";
+    if (formulaStr && targetVar) {
+      try {
+        const sol = solveFormulaSteps(formulaStr, targetVar);
+        if (sol && sol.success && Array.isArray(sol.steps)) {
+          fullSteps = sol.steps.map((st, idx) => ({
+            stepNumber: idx + 1,
+            ruleName: st.ruleName || st.label || `Passaggio ${idx + 1}`,
+            equationText: st.pretty || (st.eq ? toPretty(st.eq, 0) : st.latex || "")
+          }));
+          finalPretty = sol.finalPretty || (sol.finalEq ? toPretty(sol.finalEq, 0) : "");
+        }
+      } catch (_) {
+      }
+    }
+    return {
+      nextActionText,
+      nextReason,
+      fullSteps,
+      finalPretty
+    };
+  }
+  function getSafeStorage2(customStorage) {
+    if (customStorage) return customStorage;
+    if (typeof window !== "undefined" && window.localStorage) return window.localStorage;
+    return null;
+  }
+  function loadClassLeaderboard(customStorage = null) {
+    const store = getSafeStorage2(customStorage);
+    if (!store) return [];
+    try {
+      const raw = store.getItem(TOURNAMENT_STORAGE_KEY);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+  function saveClassLeaderboard(entries, customStorage = null) {
+    const store = getSafeStorage2(customStorage);
+    if (!store) return false;
+    try {
+      store.setItem(TOURNAMENT_STORAGE_KEY, JSON.stringify(entries));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  function clearClassLeaderboard(customStorage = null) {
+    const store = getSafeStorage2(customStorage);
+    if (store) {
+      try {
+        store.removeItem(TOURNAMENT_STORAGE_KEY);
+      } catch (_) {
+      }
+    }
+    return [];
+  }
+  function recordLeaderboardEntry(entryData, customStorage = null) {
+    const list = loadClassLeaderboard(customStorage);
+    const mode = TOURNAMENT_MODES[entryData.mode] || TOURNAMENT_MODES.blitz90;
+    const lvl = SCHOOL_LEVELS[entryData.schoolLevel] || SCHOOL_LEVELS.all;
+    const player = String(entryData.player || "Studente").trim().slice(0, 28) || "Studente";
+    const record = {
+      id: `tr_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      player,
+      mode: mode.id,
+      modeLabel: mode.name,
+      schoolLevel: lvl.id,
+      schoolLevelLabel: lvl.name,
+      score: Math.max(0, Math.round(Number(entryData.score) || 0)),
+      solved: Math.max(0, Math.floor(Number(entryData.solved) || 0)),
+      attempted: Math.max(0, Math.floor(Number(entryData.attempted) || 0)),
+      accuracy: Math.max(0, Math.min(100, Math.round(Number(entryData.accuracy) || 0))),
+      maxCombo: Math.max(0, Math.floor(Number(entryData.maxCombo) || 0)),
+      elapsedSeconds: Math.max(0, Math.floor(Number(entryData.elapsedSeconds) || 0)),
+      dateIso: entryData.dateIso || (/* @__PURE__ */ new Date()).toISOString()
+    };
+    list.push(record);
+    list.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (b.accuracy !== a.accuracy) return b.accuracy - a.accuracy;
+      if (b.solved !== a.solved) return b.solved - a.solved;
+      return String(b.dateIso).localeCompare(String(a.dateIso));
+    });
+    const trimmed = list.slice(0, 50);
+    saveClassLeaderboard(trimmed, customStorage);
+    const rank = trimmed.findIndex((item) => item.id === record.id) + 1;
+    return { record, leaderboard: trimmed, rank };
+  }
+  function escapeCsvCell(val) {
+    const s = String(val ?? "");
+    if (/[",\r\n;]/.test(s)) {
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+    return s;
+  }
+  function generateLeaderboardCsv(entries = []) {
+    const headers = [
+      "Posizione",
+      "Studente",
+      "Modalita",
+      "Livello",
+      "Punteggio",
+      "Formule Risolte",
+      "Precisione (%)",
+      "Max Combo",
+      "Tempo (s)",
+      "Data"
+    ];
+    const rows = [headers.map(escapeCsvCell).join(",")];
+    entries.forEach((e, idx) => {
+      const dateShort = e.dateIso ? String(e.dateIso).slice(0, 16).replace("T", " ") : "";
+      rows.push([
+        idx + 1,
+        e.player,
+        e.modeLabel || e.mode,
+        e.schoolLevelLabel || e.schoolLevel,
+        e.score,
+        e.solved,
+        e.accuracy,
+        e.maxCombo,
+        e.elapsedSeconds,
+        dateShort
+      ].map(escapeCsvCell).join(","));
+    });
+    return "\uFEFF" + rows.join("\r\n");
+  }
+  function formatLeaderboardText(entries = []) {
+    if (!entries.length) {
+      return "\u{1F3C6} Classifica Torneo Formule Inverse \u2014 Nessun punteggio registrato.";
+    }
+    const lines = [
+      "\u{1F3C6} CLASSIFICA TORNEO DI CLASSE \u2014 LABORATORIO FORMULE INVERSE",
+      "------------------------------------------------------------"
+    ];
+    entries.forEach((e, idx) => {
+      const medal = idx === 0 ? "\u{1F947}" : idx === 1 ? "\u{1F948}" : idx === 2 ? "\u{1F949}" : `${idx + 1}.`;
+      const dateStr = e.dateIso ? new Date(e.dateIso).toLocaleDateString("it-IT") : "";
+      lines.push(
+        `${medal} ${e.player} \u2014 ${e.score} pt | Risolte: ${e.solved} | Precisione: ${e.accuracy}% | Combo max: ${e.maxCombo} | ${e.modeLabel || e.mode} (${dateStr})`
+      );
+    });
+    return lines.join("\n");
+  }
+  function playTone(freqs, duration = 0.16, type = "triangle", volume = 0.11) {
+    try {
+      if (typeof window === "undefined") return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const actx = new AudioCtx();
+      freqs.forEach((freq, i) => {
+        const osc = actx.createOscillator();
+        const gain = actx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        const start = actx.currentTime + i * 0.075;
+        gain.gain.setValueAtTime(volume, start);
+        gain.gain.exponentialRampToValueAtTime(1e-4, start + duration);
+        osc.connect(gain);
+        gain.connect(actx.destination);
+        osc.start(start);
+        osc.stop(start + duration + 0.02);
+      });
+    } catch (_) {
+    }
+  }
+  function escapeHtml3(s) {
+    return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[c]);
+  }
+  function initTournamentManager(dom6, state6, handlers = {}) {
+    let selectedMode = "blitz90";
+    let selectedSchoolLevel = "all";
+    let soundEnabled = true;
+    let leaderboardFilter = "all";
+    let activeRun = null;
+    let countdownInterval = null;
+    let nextExerciseTimer = null;
+    try {
+      const savedPlayer = window.localStorage.getItem(TOURNAMENT_PLAYER_KEY);
+      if (savedPlayer && dom6.tournamentPlayerInput) {
+        dom6.tournamentPlayerInput.value = savedPlayer;
+      }
+    } catch (_) {
+    }
+    if (dom6.btnTournament) {
+      dom6.btnTournament.addEventListener("click", () => openSetupModal("setup"));
+    }
+    if (dom6.btnCloseTournamentModal) {
+      dom6.btnCloseTournamentModal.addEventListener("click", () => closeSetupModal());
+    }
+    if (dom6.tournamentModalBackdrop) {
+      dom6.tournamentModalBackdrop.addEventListener("click", (e) => {
+        if (e.target === dom6.tournamentModalBackdrop) closeSetupModal();
+      });
+    }
+    if (dom6.tournamentTabSetup) {
+      dom6.tournamentTabSetup.addEventListener("click", () => switchModalTab("setup"));
+    }
+    if (dom6.tournamentTabBoard) {
+      dom6.tournamentTabBoard.addEventListener("click", () => switchModalTab("board"));
+    }
+    document.querySelectorAll(".tournament-mode-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".tournament-mode-card").forEach((c) => {
+          c.classList.remove("active");
+          c.setAttribute("aria-pressed", "false");
+        });
+        card.classList.add("active");
+        card.setAttribute("aria-pressed", "true");
+        selectedMode = card.dataset.tmode || "blitz90";
+        updatePoolPreviewCount();
+      });
+    });
+    document.querySelectorAll(".tournament-level-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tournament-level-btn").forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-pressed", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
+        selectedSchoolLevel = btn.dataset.slevel || "all";
+        updatePoolPreviewCount();
+      });
+    });
+    if (dom6.tournamentSoundCheckbox) {
+      dom6.tournamentSoundCheckbox.addEventListener("change", (e) => {
+        soundEnabled = !!e.target.checked;
+      });
+    }
+    if (dom6.tournamentBtnStart) {
+      dom6.tournamentBtnStart.addEventListener("click", () => startTournament());
+    }
+    if (dom6.tournamentBtnHint) {
+      dom6.tournamentBtnHint.addEventListener("click", () => showStepHintInHud(false));
+    }
+    if (dom6.tournamentBtnSkip) {
+      dom6.tournamentBtnSkip.addEventListener("click", () => skipCurrentFormula());
+    }
+    if (dom6.tournamentBtnFinish) {
+      dom6.tournamentBtnFinish.addEventListener("click", () => finishTournament("manual"));
+    }
+    if (dom6.tournamentBtnOpenBoardHud) {
+      dom6.tournamentBtnOpenBoardHud.addEventListener("click", () => openSetupModal("board"));
+    }
+    if (dom6.tournamentBoardFilter) {
+      dom6.tournamentBoardFilter.addEventListener("change", (e) => {
+        leaderboardFilter = e.target.value || "all";
+        renderLeaderboard();
+      });
+    }
+    if (dom6.tournamentBtnCopyBoard) {
+      dom6.tournamentBtnCopyBoard.addEventListener("click", () => copyLeaderboardToClipboard());
+    }
+    if (dom6.tournamentBtnExportCsv) {
+      dom6.tournamentBtnExportCsv.addEventListener("click", () => exportLeaderboardCsvFile());
+    }
+    if (dom6.tournamentBtnClearBoard) {
+      dom6.tournamentBtnClearBoard.addEventListener("click", () => {
+        if (confirm(t("tournament.confirm_clear_board"))) {
+          clearClassLeaderboard();
+          renderLeaderboard();
+        }
+      });
+    }
+    if (dom6.tournamentResultClose) {
+      dom6.tournamentResultClose.addEventListener("click", () => closeResultModal());
+    }
+    if (dom6.tournamentResultBackdrop) {
+      dom6.tournamentResultBackdrop.addEventListener("click", (e) => {
+        if (e.target === dom6.tournamentResultBackdrop) closeResultModal();
+      });
+    }
+    if (dom6.tournamentBtnPlayAgain) {
+      dom6.tournamentBtnPlayAgain.addEventListener("click", () => {
+        closeResultModal();
+        startTournament();
+      });
+    }
+    if (dom6.tournamentBtnResultBoard) {
+      dom6.tournamentBtnResultBoard.addEventListener("click", () => {
+        closeResultModal();
+        openSetupModal("board");
+      });
+    }
+    if (dom6.tournamentBtnCopyResult) {
+      dom6.tournamentBtnCopyResult.addEventListener("click", () => copyLastResultToClipboard());
+    }
+    function switchModalTab(tab) {
+      const isSetup = tab === "setup";
+      if (dom6.tournamentTabSetup) {
+        dom6.tournamentTabSetup.classList.toggle("active", isSetup);
+        dom6.tournamentTabSetup.setAttribute("aria-selected", isSetup ? "true" : "false");
+      }
+      if (dom6.tournamentTabBoard) {
+        dom6.tournamentTabBoard.classList.toggle("active", !isSetup);
+        dom6.tournamentTabBoard.setAttribute("aria-selected", !isSetup ? "true" : "false");
+      }
+      if (dom6.tournamentPanelSetup) dom6.tournamentPanelSetup.hidden = !isSetup;
+      if (dom6.tournamentPanelBoard) dom6.tournamentPanelBoard.hidden = isSetup;
+      if (!isSetup) {
+        renderLeaderboard();
+      } else {
+        updatePoolPreviewCount();
+      }
+    }
+    function openSetupModal(initialTab = "setup") {
+      switchModalTab(initialTab);
+      if (dom6.tournamentModalBackdrop) {
+        dom6.tournamentModalBackdrop.hidden = false;
+      }
+    }
+    function closeSetupModal() {
+      if (dom6.tournamentModalBackdrop) {
+        dom6.tournamentModalBackdrop.hidden = true;
+      }
+    }
+    function closeResultModal() {
+      if (dom6.tournamentResultBackdrop) {
+        dom6.tournamentResultBackdrop.hidden = true;
+      }
+    }
+    function updatePoolPreviewCount() {
+      if (!dom6.tournamentPoolInfo) return;
+      const pool = getTournamentPool(selectedMode, selectedSchoolLevel);
+      const mode = TOURNAMENT_MODES[selectedMode] || TOURNAMENT_MODES.blitz90;
+      const lvl = SCHOOL_LEVELS[selectedSchoolLevel] || SCHOOL_LEVELS.all;
+      dom6.tournamentPoolInfo.textContent = `${mode.icon} ${mode.name} \xB7 ${lvl.name} \xB7 ${pool.length} esercizi verificati disponibili`;
+    }
+    function stopTimers() {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      if (nextExerciseTimer) {
+        clearTimeout(nextExerciseTimer);
+        nextExerciseTimer = null;
+      }
+    }
+    function renderHud() {
+      if (!dom6.tournamentHud) return;
+      const isActive = state6.mode === "tournament" && !!activeRun;
+      dom6.tournamentHud.hidden = !isActive;
+      if (!isActive) return;
+      const mode = TOURNAMENT_MODES[activeRun.modeId] || TOURNAMENT_MODES.blitz90;
+      const mult = getComboMultiplier(activeRun.streak);
+      const accuracy = calculateAccuracy(
+        activeRun.validMoves,
+        activeRun.totalMoves,
+        activeRun.solvedCount,
+        activeRun.skippedCount
+      );
+      if (dom6.tournamentHudModeBadge) {
+        dom6.tournamentHudModeBadge.textContent = `${mode.icon} ${mode.name}`;
+      }
+      if (dom6.tournamentHudPlayer) {
+        dom6.tournamentHudPlayer.textContent = `\u{1F464} ${activeRun.player}`;
+      }
+      if (dom6.tournamentHudTimer) {
+        dom6.tournamentHudTimer.textContent = `\u23F1\uFE0F ${formatCountdown(activeRun.remainingSeconds)}`;
+        dom6.tournamentHudTimer.classList.toggle("is-urgent", activeRun.remainingSeconds <= 15);
+      }
+      if (dom6.tournamentHudScore) {
+        dom6.tournamentHudScore.textContent = `${activeRun.score} pt`;
+      }
+      if (dom6.tournamentHudCombo) {
+        dom6.tournamentHudCombo.textContent = `\u{1F525} x${mult} (${activeRun.streak})`;
+        dom6.tournamentHudCombo.dataset.mult = String(mult);
+      }
+      if (dom6.tournamentHudProgress) {
+        dom6.tournamentHudProgress.textContent = mode.targetCount ? `${activeRun.solvedCount + activeRun.skippedCount + 1} / ${mode.targetCount}` : `Risolte: ${activeRun.solvedCount}`;
+      }
+      if (dom6.tournamentHudAccuracy) {
+        dom6.tournamentHudAccuracy.textContent = `${accuracy}%`;
+      }
+    }
+    function clearHintBox() {
+      if (dom6.tournamentHintBox) {
+        dom6.tournamentHintBox.hidden = true;
+        dom6.tournamentHintBox.innerHTML = "";
+      }
+    }
+    function showPointsFlash(text, variant = "success") {
+      if (!dom6.tournamentFeedbackBanner) return;
+      dom6.tournamentFeedbackBanner.textContent = text;
+      dom6.tournamentFeedbackBanner.className = `tournament-feedback-banner is-${variant}`;
+      dom6.tournamentFeedbackBanner.hidden = false;
+    }
+    function hidePointsFlash() {
+      if (dom6.tournamentFeedbackBanner) {
+        dom6.tournamentFeedbackBanner.hidden = true;
+      }
+    }
+    function startTournament() {
+      stopTimers();
+      closeSetupModal();
+      closeResultModal();
+      const rawPlayer = dom6.tournamentPlayerInput ? dom6.tournamentPlayerInput.value.trim() : "";
+      const player = rawPlayer.slice(0, 28) || "Studente";
+      try {
+        window.localStorage.setItem(TOURNAMENT_PLAYER_KEY, player);
+      } catch (_) {
+      }
+      const mode = TOURNAMENT_MODES[selectedMode] || TOURNAMENT_MODES.blitz90;
+      activeRun = {
+        player,
+        modeId: mode.id,
+        schoolLevel: selectedSchoolLevel,
+        remainingSeconds: mode.durationSeconds,
+        startedAt: Date.now(),
+        score: 0,
+        streak: 0,
+        maxCombo: 0,
+        solvedCount: 0,
+        skippedCount: 0,
+        validMoves: 0,
+        totalMoves: 0,
+        movesOnCurrent: 0,
+        mistakesOnCurrent: 0,
+        usedHintOnCurrent: false,
+        usedKeys: /* @__PURE__ */ new Set(),
+        currentExercise: null,
+        missedLog: [],
+        finished: false,
+        lastSavedResult: null
+      };
+      if (handlers.onTournamentActivated) {
+        handlers.onTournamentActivated();
+      }
+      if (soundEnabled) playTone([440, 554.37, 659.25], 0.14, "triangle", 0.1);
+      loadNextTournamentFormula();
+      countdownInterval = setInterval(() => {
+        if (!activeRun || activeRun.finished) return;
+        activeRun.remainingSeconds -= 1;
+        if (activeRun.remainingSeconds <= 10 && activeRun.remainingSeconds > 0 && soundEnabled) {
+          playTone([880], 0.06, "sine", 0.06);
+        }
+        renderHud();
+        if (activeRun.remainingSeconds <= 0) {
+          finishTournament("timeout");
+        }
+      }, 1e3);
+    }
+    function loadNextTournamentFormula() {
+      if (!activeRun || activeRun.finished) return;
+      clearHintBox();
+      hidePointsFlash();
+      const ex = pickNextTournamentExercise(activeRun.modeId, activeRun.schoolLevel, activeRun.usedKeys);
+      activeRun.currentExercise = ex;
+      activeRun.usedKeys.add(`${ex.formulaEntry.id}::${ex.targetVar}`);
+      activeRun.movesOnCurrent = 0;
+      activeRun.mistakesOnCurrent = 0;
+      activeRun.usedHintOnCurrent = false;
+      renderHud();
+      if (handlers.loadFormula) {
+        handlers.loadFormula(ex.formulaEntry, ex.targetVar);
+      }
+    }
+    function showStepHintInHud(isErrorAuto = false) {
+      if (!activeRun || !activeRun.currentExercise || !dom6.tournamentHintBox) return;
+      activeRun.usedHintOnCurrent = true;
+      const ex = activeRun.currentExercise;
+      const hint = buildStepByStepHint(state6.currentEq, ex.targetVar, ex.formulaEntry.formula);
+      const stepsHtml = hint.fullSteps.length > 0 ? `<ol class="tournament-hint-steps">${hint.fullSteps.slice(0, 4).map(
+        (st) => `<li><strong>${escapeHtml3(st.ruleName)}</strong>: <code>${escapeHtml3(st.equationText)}</code></li>`
+      ).join("")}</ol>` : "";
+      const nextLead = hint.nextActionText ? `<p class="tournament-hint-lead"><strong>${isErrorAuto ? "\u{1F4A1} Suggerimento dopo errore:" : "\u{1F4A1} Prossimo passaggio:"}</strong> ${escapeHtml3(hint.nextActionText)}${hint.nextReason ? ` \u2014 <em>${escapeHtml3(hint.nextReason)}</em>` : ""}</p>` : `<p class="tournament-hint-lead"><strong>\u{1F4A1} Percorso guidato per isolare ${escapeHtml3(prettyVar(ex.targetVar))}:</strong></p>`;
+      dom6.tournamentHintBox.innerHTML = `${nextLead}${stepsHtml}`;
+      dom6.tournamentHintBox.hidden = false;
+    }
+    function skipCurrentFormula() {
+      if (!activeRun || activeRun.finished || !activeRun.currentExercise) return;
+      const ex = activeRun.currentExercise;
+      const hint = buildStepByStepHint(state6.currentEq, ex.targetVar, ex.formulaEntry.formula);
+      activeRun.skippedCount += 1;
+      activeRun.streak = 0;
+      activeRun.missedLog.push({
+        formulaName: ex.formulaEntry.name,
+        formulaStr: ex.formulaEntry.formula,
+        targetVar: ex.targetVar,
+        finalPretty: hint.finalPretty,
+        steps: hint.fullSteps
+      });
+      if (soundEnabled) playTone([300, 220], 0.16, "sawtooth", 0.07);
+      showPointsFlash(
+        `\u23ED\uFE0F Formula saltata \u2014 Soluzione: ${hint.finalPretty || ex.formulaEntry.formula} (Combo azzerata)`,
+        "warn"
+      );
+      renderHud();
+      const mode = TOURNAMENT_MODES[activeRun.modeId] || TOURNAMENT_MODES.blitz90;
+      const completedTotal = activeRun.solvedCount + activeRun.skippedCount;
+      if (mode.targetCount && completedTotal >= mode.targetCount) {
+        nextExerciseTimer = setTimeout(() => finishTournament("completed"), 1100);
+      } else {
+        nextExerciseTimer = setTimeout(() => loadNextTournamentFormula(), 1100);
+      }
+    }
+    function onMoveExecuted(isValid) {
+      if (state6.mode !== "tournament" || !activeRun || activeRun.finished) return;
+      activeRun.totalMoves += 1;
+      if (isValid) {
+        activeRun.validMoves += 1;
+        activeRun.movesOnCurrent += 1;
+      } else {
+        activeRun.mistakesOnCurrent += 1;
+        if (soundEnabled) playTone([220, 180], 0.14, "sawtooth", 0.08);
+        if (activeRun.mistakesOnCurrent >= 2) {
+          activeRun.streak = 0;
+        }
+        showStepHintInHud(true);
+      }
+      renderHud();
+    }
+    function onGoalReached() {
+      if (state6.mode !== "tournament" || !activeRun || activeRun.finished || !activeRun.currentExercise) return;
+      if (activeRun.movesOnCurrent === 0) return;
+      const ex = activeRun.currentExercise;
+      activeRun.solvedCount += 1;
+      activeRun.streak += 1;
+      activeRun.maxCombo = Math.max(activeRun.maxCombo, activeRun.streak);
+      const res = calculateRoundScore({
+        difficulty: ex.difficulty,
+        streakAfterSolve: activeRun.streak,
+        modeId: activeRun.modeId,
+        optimalSteps: ex.optimalSteps,
+        performedSteps: activeRun.movesOnCurrent,
+        mistakesOnFormula: activeRun.mistakesOnCurrent,
+        usedHint: activeRun.usedHintOnCurrent
+      });
+      activeRun.score += res.points;
+      if (soundEnabled) {
+        if (res.multiplier === 3) playTone([523.25, 659.25, 783.99, 1046.5], 0.18, "triangle", 0.12);
+        else if (res.multiplier === 2) playTone([523.25, 659.25, 783.99], 0.16, "triangle", 0.11);
+        else playTone([523.25, 659.25], 0.14, "triangle", 0.1);
+      }
+      const comboTag = res.multiplier > 1 ? ` \xB7 \u{1F525} Combo x${res.multiplier}!` : "";
+      showPointsFlash(`\u2705 +${res.points} pt!${comboTag}`, "success");
+      renderHud();
+      const mode = TOURNAMENT_MODES[activeRun.modeId] || TOURNAMENT_MODES.blitz90;
+      const completedTotal = activeRun.solvedCount + activeRun.skippedCount;
+      if (mode.targetCount && completedTotal >= mode.targetCount) {
+        nextExerciseTimer = setTimeout(() => finishTournament("completed"), 850);
+      } else {
+        nextExerciseTimer = setTimeout(() => loadNextTournamentFormula(), 850);
+      }
+    }
+    function finishTournament(reason = "completed") {
+      if (!activeRun || activeRun.finished) return;
+      activeRun.finished = true;
+      stopTimers();
+      const elapsedSeconds = Math.max(1, Math.round((Date.now() - activeRun.startedAt) / 1e3));
+      const accuracy = calculateAccuracy(
+        activeRun.validMoves,
+        activeRun.totalMoves,
+        activeRun.solvedCount,
+        activeRun.skippedCount
+      );
+      const attempted = activeRun.solvedCount + activeRun.skippedCount;
+      let savedInfo = null;
+      if (attempted > 0 || activeRun.score > 0) {
+        savedInfo = recordLeaderboardEntry({
+          player: activeRun.player,
+          mode: activeRun.modeId,
+          schoolLevel: activeRun.schoolLevel,
+          score: activeRun.score,
+          solved: activeRun.solvedCount,
+          attempted,
+          accuracy,
+          maxCombo: activeRun.maxCombo,
+          elapsedSeconds
+        });
+        activeRun.lastSavedResult = savedInfo;
+      }
+      if (soundEnabled) {
+        if (reason === "timeout") playTone([392, 349.23, 293.66], 0.22, "triangle", 0.1);
+        else playTone([523.25, 659.25, 783.99, 1046.5], 0.22, "triangle", 0.12);
+      }
+      showResultModal(reason, elapsedSeconds, accuracy, savedInfo);
+      renderHud();
+    }
+    function showResultModal(reason, elapsedSeconds, accuracy, savedInfo) {
+      if (!dom6.tournamentResultBackdrop || !activeRun) return;
+      const mode = TOURNAMENT_MODES[activeRun.modeId] || TOURNAMENT_MODES.blitz90;
+      const lvl = SCHOOL_LEVELS[activeRun.schoolLevel] || SCHOOL_LEVELS.all;
+      if (dom6.tournamentResultTitle) {
+        dom6.tournamentResultTitle.textContent = reason === "timeout" ? "\u23F1\uFE0F Tempo Scaduto! Risultato Torneo" : reason === "completed" ? "\u{1F3C6} Torneo Completato!" : "\u{1F3C1} Sfida Conclusa!";
+      }
+      if (dom6.tournamentResultSubtitle) {
+        const rankBadge = savedInfo && savedInfo.rank > 0 ? ` \xB7 Posizione #${savedInfo.rank} in Classifica!` : "";
+        dom6.tournamentResultSubtitle.textContent = `${activeRun.player} \u2014 ${mode.name} (${lvl.name})${rankBadge}`;
+      }
+      if (dom6.tournamentResultStats) {
+        dom6.tournamentResultStats.innerHTML = `
+        <div class="tournament-res-stat"><span>Punteggio</span><strong>${activeRun.score} pt</strong></div>
+        <div class="tournament-res-stat"><span>Risolte</span><strong>${activeRun.solvedCount}</strong></div>
+        <div class="tournament-res-stat"><span>Precisione</span><strong>${accuracy}%</strong></div>
+        <div class="tournament-res-stat"><span>Max Combo</span><strong>\u{1F525} ${activeRun.maxCombo}</strong></div>
+        <div class="tournament-res-stat"><span>Tempo</span><strong>${formatCountdown(elapsedSeconds)}</strong></div>
+      `;
+      }
+      if (dom6.tournamentResultReview) {
+        if (activeRun.missedLog.length > 0) {
+          dom6.tournamentResultReview.hidden = false;
+          dom6.tournamentResultReview.innerHTML = `
+          <h4>\u{1F4DA} Ripasso Formule Saltate (${activeRun.missedLog.length})</h4>
+          <ul class="tournament-review-list">
+            ${activeRun.missedLog.map((m) => `
+              <li>
+                <strong>${escapeHtml3(m.formulaName)}</strong> (<code>${escapeHtml3(m.formulaStr)}</code> \u2192 isola <strong>${escapeHtml3(prettyVar(m.targetVar))}</strong>)
+                <div class="tournament-review-sol">Soluzione: <code>${escapeHtml3(m.finalPretty || "\u2014")}</code></div>
+                ${m.steps && m.steps.length ? `<div class="tournament-review-steps">${m.steps.map((s) => `${s.stepNumber}. ${escapeHtml3(s.ruleName)} (${escapeHtml3(s.equationText)})`).join(" \u2192 ")}</div>` : ""}
+              </li>
+            `).join("")}
+          </ul>
+        `;
+        } else {
+          dom6.tournamentResultReview.hidden = true;
+          dom6.tournamentResultReview.innerHTML = "";
+        }
+      }
+      dom6.tournamentResultBackdrop.hidden = false;
+    }
+    function renderLeaderboard() {
+      if (!dom6.tournamentBoardBody) return;
+      const all = loadClassLeaderboard();
+      const filtered = leaderboardFilter === "all" ? all : all.filter((e) => e.mode === leaderboardFilter);
+      if (dom6.tournamentBoardCount) {
+        dom6.tournamentBoardCount.textContent = `${filtered.length} ${filtered.length === 1 ? "risultato" : "risultati"}`;
+      }
+      if (filtered.length === 0) {
+        dom6.tournamentBoardBody.innerHTML = '<tr><td colspan="7" class="tournament-board-empty">Nessun risultato in classifica. Avvia la prima sfida di classe!</td></tr>';
+        return;
+      }
+      dom6.tournamentBoardBody.innerHTML = filtered.map((e, idx) => {
+        const medal = idx === 0 ? "\u{1F947}" : idx === 1 ? "\u{1F948}" : idx === 2 ? "\u{1F949}" : `${idx + 1}`;
+        const dateStr = e.dateIso ? new Date(e.dateIso).toLocaleDateString("it-IT") : "\u2014";
+        return `
+        <tr>
+          <td class="col-rank">${medal}</td>
+          <td class="col-player"><strong>${escapeHtml3(e.player)}</strong></td>
+          <td>${escapeHtml3(e.modeLabel || e.mode)}</td>
+          <td class="col-score"><strong>${e.score}</strong></td>
+          <td>${e.solved}</td>
+          <td>${e.accuracy}%</td>
+          <td>${escapeHtml3(dateStr)}</td>
+        </tr>
+      `;
+      }).join("");
+    }
+    async function copyLeaderboardToClipboard() {
+      const all = loadClassLeaderboard();
+      const filtered = leaderboardFilter === "all" ? all : all.filter((e) => e.mode === leaderboardFilter);
+      const txt = formatLeaderboardText(filtered);
+      try {
+        await navigator.clipboard.writeText(txt);
+        if (handlers.showMessage) handlers.showMessage("\u{1F4CB} Classifica copiata negli appunti!", "success");
+      } catch {
+        if (handlers.showMessage) handlers.showMessage("Impossibile accedere agli appunti: usa Esporta CSV.", "info");
+      }
+    }
+    function exportLeaderboardCsvFile() {
+      const all = loadClassLeaderboard();
+      const filtered = leaderboardFilter === "all" ? all : all.filter((e) => e.mode === leaderboardFilter);
+      const csv = generateLeaderboardCsv(filtered);
+      try {
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "classifica-torneo-formule-inverse.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (handlers.showMessage) handlers.showMessage("\u{1F4CA} File CSV classifica scaricato!", "success");
+      } catch (_) {
+      }
+    }
+    async function copyLastResultToClipboard() {
+      if (!activeRun) return;
+      const mode = TOURNAMENT_MODES[activeRun.modeId] || TOURNAMENT_MODES.blitz90;
+      const accuracy = calculateAccuracy(
+        activeRun.validMoves,
+        activeRun.totalMoves,
+        activeRun.solvedCount,
+        activeRun.skippedCount
+      );
+      const txt = `\u{1F3C6} Torneo Formule Inverse \u2014 ${activeRun.player} | ${mode.name} | Punteggio: ${activeRun.score} pt | Risolte: ${activeRun.solvedCount} | Precisione: ${accuracy}% | Combo max: ${activeRun.maxCombo}`;
+      try {
+        await navigator.clipboard.writeText(txt);
+        if (handlers.showMessage) handlers.showMessage("\u{1F4CB} Risultato copiato negli appunti!", "success");
+      } catch (_) {
+      }
+    }
+    function setTournamentModeActive(active) {
+      if (!active) {
+        stopTimers();
+        if (activeRun && !activeRun.finished) {
+          activeRun.finished = true;
+        }
+        if (dom6.tournamentHud) dom6.tournamentHud.hidden = true;
+      } else {
+        renderHud();
+      }
+    }
+    updatePoolPreviewCount();
+    return {
+      openSetupModal,
+      closeSetupModal,
+      startTournament,
+      finishTournament,
+      onMoveExecuted,
+      onGoalReached,
+      setTournamentModeActive,
+      isActive: () => !!(activeRun && !activeRun.finished)
+    };
+  }
+
   // js/ui-history.js
   var dom = null;
   var state = null;
   var ctx = null;
-  function escapeHtml3(s) {
+  function escapeHtml4(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({
       "&": "&amp;",
       "<": "&lt;",
@@ -13809,6 +15138,9 @@ ricava la grandezza incognita: $\\mathbf{${ex.latexTarget}}$.
     if (!isInitial && state.quizManager) {
       state.quizManager.onMoveExecuted(!isFailed);
     }
+    if (!isInitial && state.tournamentManager) {
+      state.tournamentManager.onMoveExecuted(!isFailed);
+    }
   }
   function renderHistory() {
     if (!dom || !dom.historyList || !state) return;
@@ -13825,11 +15157,11 @@ ricava la grandezza incognita: $\\mathbf{${ex.latexTarget}}$.
       if (i > state.historyIndex) li.classList.add("future");
       li.innerHTML = `
       <div class="history-head">
-        <span class="history-step">${h.failed ? "\u2717" : i === 0 ? "0" : i}</span> <span class="history-rule">${escapeHtml3(h.ruleName)}</span>
+        <span class="history-step">${h.failed ? "\u2717" : i === 0 ? "0" : i}</span> <span class="history-rule">${escapeHtml4(h.ruleName)}</span>
       </div>
       <div class="history-eq">${renderEquation(h.equation, {})}</div>
-      ${h.conditions && h.conditions.length ? `<div class="history-cond">Condizioni: ${h.conditions.map(escapeHtml3).join("; ")}</div>` : ""}
-      ${h.note ? `<div class="history-note">${escapeHtml3(h.note)}</div>` : ""}
+      ${h.conditions && h.conditions.length ? `<div class="history-cond">Condizioni: ${h.conditions.map(escapeHtml4).join("; ")}</div>` : ""}
+      ${h.note ? `<div class="history-note">${escapeHtml4(h.note)}</div>` : ""}
       <div class="history-status">${h.verified ? "\u2713 controllo matematico superato" : "\u2717 mossa rifiutata"}</div>
     `;
       li.addEventListener("click", () => goToHistory(i));
@@ -13983,7 +15315,7 @@ ${lines.join(" \\\\\n")}
   var state2 = null;
   var ctx2 = null;
   var bubbleTimeout = null;
-  function escapeHtml4(s) {
+  function escapeHtml5(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({
       "&": "&amp;",
       "<": "&lt;",
@@ -14231,9 +15563,9 @@ ${lines.join(" \\\\\n")}
       try {
         mathHtml = renderEquation(parseEquation(syntax), {});
       } catch (e) {
-        mathHtml = escapeHtml4(syntax);
+        mathHtml = escapeHtml5(syntax);
       }
-      dom2.latexPreview.innerHTML = `<span class="conv-label">Sintassi per l'editor</span><div class="conv-code">` + escapeHtml4(syntax) + '</div><span class="conv-label" style="margin-top:.5rem">Anteprima</span><div class="latex-math-preview">' + mathHtml + "</div>";
+      dom2.latexPreview.innerHTML = `<span class="conv-label">Sintassi per l'editor</span><div class="conv-code">` + escapeHtml5(syntax) + '</div><span class="conv-label" style="margin-top:.5rem">Anteprima</span><div class="latex-math-preview">' + mathHtml + "</div>";
     }
     return syntax;
   }
@@ -14338,14 +15670,14 @@ ${lines.join(" \\\\\n")}
       try {
         mathHtml = renderEquation(parseEquation(f.formula), {});
       } catch (e) {
-        mathHtml = escapeHtml4(f.formula);
+        mathHtml = escapeHtml5(f.formula);
       }
       card.innerHTML = `
       <div class="formula-card-head">
-        <span class="formula-topic">${escapeHtml4(f.topic || "Le mie formule")}</span>
+        <span class="formula-topic">${escapeHtml5(f.topic || "Le mie formule")}</span>
         <button class="icon-btn" type="button" title="Elimina" aria-label="Elimina formula">\u2715</button>
       </div>
-      <div class="formula-name">${escapeHtml4(f.name)}</div>
+      <div class="formula-name">${escapeHtml5(f.name)}</div>
       <div class="formula-math">${mathHtml}</div>
       ${f.isolate && f.isolate.length ? `<div class="formula-isolate">Isola: ${f.isolate.map((v) => prettyVar(v)).join(", ")}</div>` : ""}
     `;
@@ -15352,7 +16684,7 @@ ${lines.join(" \\\\\n")}
       }
     }, 700);
   }
-  function escapeHtml5(s) {
+  function escapeHtml6(s) {
     if (s == null) return "";
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
@@ -15382,7 +16714,7 @@ ${lines.join(" \\\\\n")}
     header.className = "op-anim-badge-header";
     const titleSpan = document.createElement("span");
     titleSpan.className = "op-anim-badge-title";
-    titleSpan.innerHTML = `<span class="op-anim-badge-icon" aria-hidden="true">\u26A1</span> ${escapeHtml5(titleText)}`;
+    titleSpan.innerHTML = `<span class="op-anim-badge-icon" aria-hidden="true">\u26A1</span> ${escapeHtml6(titleText)}`;
     header.appendChild(titleSpan);
     const closeBtn = document.createElement("button");
     closeBtn.className = "op-anim-badge-close";
@@ -16054,6 +17386,7 @@ ${lines.join(" \\\\\n")}
     historyIndex: -1,
     mode: "free",
     quizManager: null,
+    tournamentManager: null,
     selectedId: null,
     pendingMove: null,
     goalReached: false,
@@ -16278,7 +17611,49 @@ ${lines.join(" \\\\\n")}
     quizBadgesGrid: $("#quiz-badges-grid"),
     quizHistoryList: $("#quiz-history-list"),
     quizBtnResetProgress: $("#quiz-btn-reset-progress"),
-    quizBtnCloseDashboardBottom: $("#quiz-btn-close-dashboard-bottom")
+    quizBtnCloseDashboardBottom: $("#quiz-btn-close-dashboard-bottom"),
+    // --- Modalità Sfida / Torneo di Classe ---
+    btnTournament: $("#btn-tournament"),
+    tournamentHud: $("#tournament-hud"),
+    tournamentHudModeBadge: $("#tournament-hud-mode-badge"),
+    tournamentHudPlayer: $("#tournament-hud-player"),
+    tournamentHudTimer: $("#tournament-hud-timer"),
+    tournamentHudScore: $("#tournament-hud-score"),
+    tournamentHudCombo: $("#tournament-hud-combo"),
+    tournamentHudProgress: $("#tournament-hud-progress"),
+    tournamentHudAccuracy: $("#tournament-hud-accuracy"),
+    tournamentBtnHint: $("#tournament-btn-hint"),
+    tournamentBtnSkip: $("#tournament-btn-skip"),
+    tournamentBtnOpenBoardHud: $("#tournament-btn-open-board-hud"),
+    tournamentBtnFinish: $("#tournament-btn-finish"),
+    tournamentFeedbackBanner: $("#tournament-feedback-banner"),
+    tournamentHintBox: $("#tournament-hint-box"),
+    tournamentModalBackdrop: $("#tournament-modal-backdrop"),
+    tournamentModalTitle: $("#tournament-modal-title"),
+    btnCloseTournamentModal: $("#btn-close-tournament-modal"),
+    tournamentTabSetup: $("#tournament-tab-setup"),
+    tournamentTabBoard: $("#tournament-tab-board"),
+    tournamentPanelSetup: $("#tournament-panel-setup"),
+    tournamentPanelBoard: $("#tournament-panel-board"),
+    tournamentPlayerInput: $("#tournament-player-input"),
+    tournamentSoundCheckbox: $("#tournament-sound-checkbox"),
+    tournamentPoolInfo: $("#tournament-pool-info"),
+    tournamentBtnStart: $("#tournament-btn-start"),
+    tournamentBoardFilter: $("#tournament-board-filter"),
+    tournamentBoardCount: $("#tournament-board-count"),
+    tournamentBoardBody: $("#tournament-board-body"),
+    tournamentBtnCopyBoard: $("#tournament-btn-copy-board"),
+    tournamentBtnExportCsv: $("#tournament-btn-export-csv"),
+    tournamentBtnClearBoard: $("#tournament-btn-clear-board"),
+    tournamentResultBackdrop: $("#tournament-result-backdrop"),
+    tournamentResultClose: $("#tournament-result-close"),
+    tournamentResultTitle: $("#tournament-result-title"),
+    tournamentResultSubtitle: $("#tournament-result-subtitle"),
+    tournamentResultStats: $("#tournament-result-stats"),
+    tournamentResultReview: $("#tournament-result-review"),
+    tournamentBtnPlayAgain: $("#tournament-btn-play-again"),
+    tournamentBtnResultBoard: $("#tournament-btn-result-board"),
+    tournamentBtnCopyResult: $("#tournament-btn-copy-result")
   };
   var appContext = {
     loadFormula,
@@ -16336,7 +17711,50 @@ ${lines.join(" \\\\\n")}
     initMobileNav();
     initWorksheetExporter(dom5, state5);
     state5.quizManager = initQuizManager(dom5, state5, { loadFormula });
+    state5.tournamentManager = initTournamentManager(dom5, state5, {
+      loadFormula,
+      showMessage,
+      onTournamentActivated: activateTournamentModeUi
+    });
     loadFormula(getFormulaById("v-st"), "t");
+    handleStartupUrlParams();
+  }
+  function activateTournamentModeUi() {
+    state5.mode = "tournament";
+    if (state5.quizManager) state5.quizManager.setQuizModeActive(false);
+    if (dom5.btnModeQuiz) {
+      dom5.btnModeQuiz.classList.remove("active");
+      dom5.btnModeQuiz.setAttribute("aria-pressed", "false");
+    }
+    document.querySelectorAll(".mode-btn").forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-pressed", "false");
+    });
+    if (dom5.autoModeOptionsInline) dom5.autoModeOptionsInline.hidden = true;
+    stopAutoManimPlay(true);
+    const card = dom5.equationDisplay ? dom5.equationDisplay.closest(".equation-display-card") : null;
+    if (card) card.classList.remove("is-auto-mode");
+    const hintBadge = document.querySelector(".drag-hint-badge");
+    const hintText = document.querySelector(".drag-hint-text");
+    if (hintBadge && hintText) {
+      hintBadge.textContent = "\u{1F3C5} Torneo di Classe attivo";
+      hintText.innerHTML = "Isola le incognite velocemente per attivare il <strong>moltiplicatore combo (x1 \u2192 x2 \u2192 x3)</strong>!";
+    }
+    clearSelection();
+    showMessage("\u{1F3C5} Sfida avviata! Isola le formule prima dello scadere del tempo!", "info");
+  }
+  function handleStartupUrlParams() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const reqMode = params.get("mode");
+      if (reqMode === "tournament" && state5.tournamentManager) {
+        state5.tournamentManager.openSetupModal("setup");
+      } else if (reqMode === "auto") {
+        const autoBtn = document.querySelector('.mode-btn[data-mode="auto"]');
+        if (autoBtn) autoBtn.click();
+      }
+    } catch (_) {
+    }
   }
   var deferredInstallPrompt = null;
   function initPwa() {
@@ -16478,14 +17896,14 @@ ${lines.join(" \\\\\n")}
       try {
         mathHtml = renderEquation(parseFormulaCached(f.formula), {});
       } catch (e) {
-        mathHtml = escapeHtml6(f.formula);
+        mathHtml = escapeHtml7(f.formula);
       }
       card.innerHTML = `
       <div class="formula-card-head">
-        <span class="formula-topic">${escapeHtml6(f.topic)}</span>
+        <span class="formula-topic">${escapeHtml7(f.topic)}</span>
         <span class="formula-diff" title="Difficolt\xE0 ${f.difficulty}/5">${dif}</span>
       </div>
-      <div class="formula-name">${escapeHtml6(f.name)}</div>
+      <div class="formula-name">${escapeHtml7(f.name)}</div>
       <div class="formula-math">${mathHtml}</div>
       <div class="formula-isolate">
         <span class="isolate-label">Scegli cosa ricavare:</span>
@@ -16537,7 +17955,7 @@ ${lines.join(" \\\\\n")}
       const btn = document.createElement("button");
       btn.className = "pick-target-btn";
       btn.type = "button";
-      btn.innerHTML = `<span>${escapeHtml6(prettyVar(v))}</span><small>ricava ${escapeHtml6(prettyVar(v))}</small>`;
+      btn.innerHTML = `<span>${escapeHtml7(prettyVar(v))}</span><small>ricava ${escapeHtml7(prettyVar(v))}</small>`;
       btn.addEventListener("click", () => {
         dom5.pickTargetBackdrop.hidden = true;
         loadFormula(formulaEntry, v);
@@ -16650,8 +18068,8 @@ ${lines.join(" \\\\\n")}
       const btn = document.createElement("button");
       btn.className = "action-btn";
       btn.type = "button";
-      btn.innerHTML = `<span class="action-label">${escapeHtml6(action.label)}</span>
-      <span class="action-desc">${escapeHtml6(action.description || "")}</span>`;
+      btn.innerHTML = `<span class="action-label">${escapeHtml7(action.label)}</span>
+      <span class="action-desc">${escapeHtml7(action.description || "")}</span>`;
       btn.addEventListener("click", () => previewAction(action));
       dom5.actionButtons.appendChild(btn);
     }
@@ -16706,7 +18124,7 @@ ${lines.join(" \\\\\n")}
   }
   function showPreview(action, res) {
     dom5.previewBox.hidden = false;
-    dom5.previewText.innerHTML = `Anteprima: <span class="preview-eq">${escapeHtml6(toPretty(res.equation, 0))}</span> \u2014 regola: <em>${escapeHtml6(action.label)}</em>`;
+    dom5.previewText.innerHTML = `Anteprima: <span class="preview-eq">${escapeHtml7(toPretty(res.equation, 0))}</span> \u2014 regola: <em>${escapeHtml7(action.label)}</em>`;
     dom5.btnConfirm.focus();
   }
   function clearPreview() {
@@ -16814,36 +18232,36 @@ ${lines.join(" \\\\\n")}
   }
   function showRulePanel(rule, result, afterEq) {
     const ex = rule ? getExplanation(rule.explanation) : null;
-    let html = `<div class="rule-name">\u{1F4DC} ${escapeHtml6(rule ? rule.name : "Trasformazione")}</div>`;
+    let html = `<div class="rule-name">\u{1F4DC} ${escapeHtml7(rule ? rule.name : "Trasformazione")}</div>`;
     if (ex) {
-      html += `<div class="rule-section"><strong>\u{1F4A1} Spiegazione intuitiva</strong><p>${escapeHtml6(ex.intuitiva)}</p></div>`;
-      html += `<div class="rule-section"><strong>\u2696\uFE0F Principio di equivalenza</strong><p>${escapeHtml6(ex.principio)}</p></div>`;
-      html += `<div class="rule-section"><strong>\u{1F3AF} Perch\xE9 \xE8 corretta</strong><p>${escapeHtml6(ex.perche)}</p></div>`;
+      html += `<div class="rule-section"><strong>\u{1F4A1} Spiegazione intuitiva</strong><p>${escapeHtml7(ex.intuitiva)}</p></div>`;
+      html += `<div class="rule-section"><strong>\u2696\uFE0F Principio di equivalenza</strong><p>${escapeHtml7(ex.principio)}</p></div>`;
+      html += `<div class="rule-section"><strong>\u{1F3AF} Perch\xE9 \xE8 corretta</strong><p>${escapeHtml7(ex.perche)}</p></div>`;
     } else if (rule && rule.principle) {
-      html += `<div class="rule-section"><strong>\u2696\uFE0F Principio matematico</strong><p>${escapeHtml6(rule.principle)}</p></div>`;
+      html += `<div class="rule-section"><strong>\u2696\uFE0F Principio matematico</strong><p>${escapeHtml7(rule.principle)}</p></div>`;
     }
     if (result.steps && result.steps.length) {
-      html += `<div class="rule-section"><strong>\u2699\uFE0F Operazione svolta</strong><ul class="steps-list">${result.steps.map((s) => `<li>${escapeHtml6(s)}</li>`).join("")}</ul></div>`;
+      html += `<div class="rule-section"><strong>\u2699\uFE0F Operazione svolta</strong><ul class="steps-list">${result.steps.map((s) => `<li>${escapeHtml7(s)}</li>`).join("")}</ul></div>`;
     }
     html += `<div class="rule-section rule-eq"><strong>\u{1F4D0} Equazione dopo</strong><div class="rule-math">${renderEquation(afterEq, {})}</div></div>`;
     if (result.conditions && result.conditions.length) {
-      html += `<div class="rule-section conditions"><strong>\u{1F50D} Condizioni di validit\xE0 richieste</strong><ul>${result.conditions.map((c) => `<li>${escapeHtml6(c)}</li>`).join("")}</ul></div>`;
+      html += `<div class="rule-section conditions"><strong>\u{1F50D} Condizioni di validit\xE0 richieste</strong><ul>${result.conditions.map((c) => `<li>${escapeHtml7(c)}</li>`).join("")}</ul></div>`;
     }
     if (ex && ex.attenzione && ex.attenzione.length) {
-      html += `<div class="rule-section warning"><strong>\u26A0\uFE0F Attenzione</strong><ul>${ex.attenzione.map((c) => `<li>${escapeHtml6(c)}</li>`).join("")}</ul></div>`;
+      html += `<div class="rule-section warning"><strong>\u26A0\uFE0F Attenzione</strong><ul>${ex.attenzione.map((c) => `<li>${escapeHtml7(c)}</li>`).join("")}</ul></div>`;
     }
     if (result.note) {
-      html += `<div class="rule-section warning"><p>${escapeHtml6(result.note)}</p></div>`;
+      html += `<div class="rule-section warning"><p>${escapeHtml7(result.note)}</p></div>`;
     }
     dom5.rulePanel.innerHTML = html;
   }
   function updateRulePanelInitial(formulaEntry) {
     dom5.rulePanel.innerHTML = `
     <div class="rule-name">Formula di partenza</div>
-    <div class="rule-section"><strong>${escapeHtml6(formulaEntry.name)}</strong>
+    <div class="rule-section"><strong>${escapeHtml7(formulaEntry.name)}</strong>
       <div class="rule-math">${renderEquation(state5.startEq, {})}</div></div>
-    ${formulaEntry.notes ? `<div class="rule-section"><p>${escapeHtml6(formulaEntry.notes)}</p></div>` : ""}
-    ${formulaEntry.hypotheses ? `<div class="rule-section"><strong>Ipotesi</strong><p>${escapeHtml6(formulaEntry.hypotheses)}</p></div>` : ""}
+    ${formulaEntry.notes ? `<div class="rule-section"><p>${escapeHtml7(formulaEntry.notes)}</p></div>` : ""}
+    ${formulaEntry.hypotheses ? `<div class="rule-section"><strong>Ipotesi</strong><p>${escapeHtml7(formulaEntry.hypotheses)}</p></div>` : ""}
     <div class="rule-section"><p>Seleziona un elemento nell'area di lavoro per iniziare a ricavare la formula inversa.</p></div>
   `;
   }
@@ -16919,6 +18337,9 @@ ${lines.join(" \\\\\n")}
         if (state5.mode === "quiz" && state5.quizManager) {
           state5.quizManager.onGoalReached();
         }
+        if (state5.mode === "tournament" && state5.tournamentManager) {
+          state5.tournamentManager.onGoalReached();
+        }
       }
     }
     if (dom5.objectiveTargetPicker && f && f.isolate) {
@@ -16944,7 +18365,7 @@ ${lines.join(" \\\\\n")}
       return;
     }
     dom5.conditionsBox.hidden = false;
-    dom5.conditionsList.innerHTML = state5.conditions.map((c) => `<li>${escapeHtml6(c)}</li>`).join("");
+    dom5.conditionsList.innerHTML = state5.conditions.map((c) => `<li>${escapeHtml7(c)}</li>`).join("");
   }
   function getSolvedExpression() {
     if (!state5.currentEq || !state5.targetVar) return null;
@@ -17006,11 +18427,11 @@ ${lines.join(" \\\\\n")}
       item.innerHTML = `
       <div class="calc-input-meta">
         <span class="calc-input-symbol">${prettyVar(v)}</span>
-        <span class="calc-input-label" title="${escapeHtml6(qInfo.name)}">${escapeHtml6(qInfo.name)}</span>
+        <span class="calc-input-label" title="${escapeHtml7(qInfo.name)}">${escapeHtml7(qInfo.name)}</span>
       </div>
       <div class="calc-input-row">
-        <input type="number" step="any" class="calc-num-input" data-var="${escapeHtml6(v)}" placeholder="0" />
-        <span class="calc-unit-badge">${escapeHtml6(qInfo.unit)}</span>
+        <input type="number" step="any" class="calc-num-input" data-var="${escapeHtml7(v)}" placeholder="0" />
+        <span class="calc-unit-badge">${escapeHtml7(qInfo.unit)}</span>
       </div>
     `;
       const input = item.querySelector(".calc-num-input");
@@ -17163,6 +18584,9 @@ ${lines.join(" \\\\\n")}
         if (state5.quizManager) {
           state5.quizManager.setQuizModeActive(false);
         }
+        if (state5.tournamentManager) {
+          state5.tournamentManager.setTournamentModeActive(false);
+        }
         const modeDesc = {
           free: "\u{1F513} Modalit\xE0 Libera: interagisci liberamente trascinando variabili e applicando operazioni.",
           auto: "\u26A1 Modalit\xE0 Automatica: a ogni clic del mouse il programma esegue una operazione giustificando la regola."
@@ -17221,6 +18645,7 @@ ${lines.join(" \\\\\n")}
             b.setAttribute("aria-pressed", "false");
           });
           if (state5.quizManager) state5.quizManager.setQuizModeActive(true);
+          if (state5.tournamentManager) state5.tournamentManager.setTournamentModeActive(false);
           if (dom5.autoModeOptionsInline) dom5.autoModeOptionsInline.hidden = true;
           stopAutoManimPlay(true);
           const card = dom5.equationDisplay ? dom5.equationDisplay.closest(".equation-display-card") : null;
@@ -17522,15 +18947,15 @@ ${lines.join(" \\\\\n")}
     if (!dom5.actionButtons) return;
     dom5.actionButtons.innerHTML = "";
     if (!sug.found) {
-      dom5.actionButtons.innerHTML = `<p class="placeholder small">${escapeHtml6(sug.message || "Nessuna sequenza automatica diretta trovata per questa formula.")}</p>`;
+      dom5.actionButtons.innerHTML = `<p class="placeholder small">${escapeHtml7(sug.message || "Nessuna sequenza automatica diretta trovata per questa formula.")}</p>`;
       return;
     }
     const nextBtn = document.createElement("button");
     nextBtn.className = "action-btn auto-step-btn";
     nextBtn.type = "button";
     nextBtn.innerHTML = `
-    <span class="action-label">\u{1F5B1}\uFE0F Fai clic per eseguire: ${escapeHtml6(sug.action.label)}</span>
-    <span class="action-desc"><strong>Giustificazione della regola:</strong> ${escapeHtml6(sug.reason || sug.action.description || "")}</span>
+    <span class="action-label">\u{1F5B1}\uFE0F Fai clic per eseguire: ${escapeHtml7(sug.action.label)}</span>
+    <span class="action-desc"><strong>Giustificazione della regola:</strong> ${escapeHtml7(sug.reason || sug.action.description || "")}</span>
   `;
     nextBtn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -17547,8 +18972,8 @@ ${lines.join(" \\\\\n")}
           <li class="roadmap-item ${idx === 0 ? "roadmap-current" : ""}">
             <span class="roadmap-step-num">${idx + 1}</span>
             <div class="roadmap-step-content">
-              <strong>${escapeHtml6(s.action.label)}</strong>
-              <p>${escapeHtml6(s.reason || s.action.description || "")}</p>
+              <strong>${escapeHtml7(s.action.label)}</strong>
+              <p>${escapeHtml7(s.reason || s.action.description || "")}</p>
             </div>
           </li>
         `).join("")}
@@ -17911,6 +19336,14 @@ ${lines.join(" \\\\\n")}
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (dom5.tournamentResultBackdrop && !dom5.tournamentResultBackdrop.hidden) {
+          dom5.tournamentResultBackdrop.hidden = true;
+          return;
+        }
+        if (dom5.tournamentModalBackdrop && !dom5.tournamentModalBackdrop.hidden) {
+          dom5.tournamentModalBackdrop.hidden = true;
+          return;
+        }
         if (dom5.quizCompletionModalBackdrop && !dom5.quizCompletionModalBackdrop.hidden) {
           dom5.quizCompletionModalBackdrop.hidden = true;
           return;
@@ -17995,7 +19428,7 @@ ${lines.join(" \\\\\n")}
       announceMathLive(lang === "it" ? "Lingua impostata su Italiano" : "Language set to English");
     });
   }
-  function escapeHtml6(s) {
+  function escapeHtml7(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   }
   if (document.readyState === "loading") {

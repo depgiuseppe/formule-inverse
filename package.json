@@ -1,10 +1,10 @@
 {
   "name": "laboratorio-formule-inverse",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Applicazione didattica per imparare a ricavare le formule inverse con i principi di equivalenza",
   "type": "module",
   "scripts": {
-    "test": "node scripts/run-tests.mjs && node tests/formulas.test.mjs && node tests/quiz.test.mjs && node tests/i18n.test.mjs && node tests/worksheet.test.mjs && node tests/manim.test.mjs",
+    "test": "node scripts/run-tests.mjs && node tests/formulas.test.mjs && node tests/quiz.test.mjs && node tests/tournament.test.mjs && node tests/i18n.test.mjs && node tests/worksheet.test.mjs && node tests/manim.test.mjs",
     "build": "node scripts/bundle.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "start": "npx -y serve -p 3000 .",

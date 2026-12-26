@@ -59,6 +59,13 @@
       "description": "Risoluzione guidata passo-passo con giustificazione delle regole",
       "url": "./index.html?mode=auto",
       "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Torneo di Classe",
+      "short_name": "Torneo",
+      "description": "Sfida a tempo, combo streak e classifica locale di classe",
+      "url": "./index.html?mode=tournament",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }
